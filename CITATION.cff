@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the manuscript and the accompanying verification suite if you use this work."
+title: "Exact Unit-Step Pair Correlations in High Dimension and Fractional Clique Decompositions from Small Overlaps"
+version: "1.0.0"
+date-released: "2026-12-30"
+repository-code: "https://github.com/jameskurz-personal/pair-correlation-realizability-high-dimension"
+license: "MIT"
+authors:
+  - family-names: Kurz
+    given-names: James
+    affiliation: Independent Researcher
+    email: james.kurz@gmail.com
+    orcid: "https://orcid.org/0009-0005-1784-7675"
+abstract: >-
+  Establishes three results on the pair-correlation realizability problem for
+  stationary point processes and fractional clique decompositions of abelian
+  Cayley graphs. First, for the Euclidean unit-step pair correlation function
+  in dimension d >= 10^6, the supremal realizable normalized intensity satisfies
+  0 <= 1 - 2^d v_d rho_bar(d) <= 10^104 d^(1/4) (16/27)^(d/4) <= exp(-0.13 d),
+  realized by finite-range stationary point processes. Second, for every finite
+  abelian group and symmetric forbidden set B = -B containing 0 with small
+  exterior and core overlaps, Cay(Gamma, Gamma \ B) admits a fractional
+  K_n-decomposition for all 2 <= n <= (1 - 20 delta) |Gamma| / |B|, restoring
+  the folklore threshold asymptotically and yielding a coding-theory corollary
+  for Hamming balls at the Gilbert-Varshamov scale. Third, for every dimension
+  d >= 1 and every measurable even g in [0, 1] vanishing near the origin,
+  (rho, g) is realizable on R^d and Z^d whenever rho integral (1 - g) < c_1
+  = (sqrt(1 + mu) - 1) / mu ~ 0.4657703, improving the uniform bound 1/e across
+  all dimensions. Includes a zero-dependency deterministic Python 3 verifier
+  and a kernel-verified Lean 4.37.0 companion library (61 public theorems).
+keywords:
+  - statistical-mechanics
+  - point-processes
+  - pair-correlation
+  - realizability
+  - high-dimensional-probability
+  - fractional-clique-decompositions
+  - cayley-graphs
+  - coding-theory
+  - lean4
+preferred-citation:
+  type: article
+  title: "Exact Unit-Step Pair Correlations in High Dimension and Fractional Clique Decompositions from Small Overlaps"
+  version: "1.0.0"
+  authors:
+    - family-names: Kurz
+      given-names: James
+      affiliation: Independent Researcher
+      email: james.kurz@gmail.com
+      orcid: "https://orcid.org/0009-0005-1784-7675"
+  year: 2026

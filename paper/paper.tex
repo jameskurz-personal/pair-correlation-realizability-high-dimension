@@ -1,0 +1,940 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.98in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={James Kurz},pdftitle={Exact Unit-Step Pair Correlations in High Dimension and Fractional Clique Decompositions from Small Overlaps}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\mathbf{d}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\core}{\mathrm{core}}
+
+\title{\Large\bfseries Exact Unit-Step Pair Correlations in High Dimension and Fractional Clique Decompositions from Small Overlaps}
+
+\author{James Kurz\thanks{Independent Researcher. Email: \texttt{james.kurz@gmail.com}. ORCID: \href{https://orcid.org/0009-0005-1784-7675}{0009-0005-1784-7675}. Deterministic verification code accompanies the manuscript in \texttt{scripts/verify\_realizability.py}.}}
+
+\date{December 2026}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\allowdisplaybreaks
+\emergencystretch=2.0em
+\raggedbottom
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We prove three results on pair-correlation realizability by stationary point processes and fractional clique decompositions of abelian Cayley graphs. First, for the Euclidean unit-step pair correlation $g_2(r) = \one_{\{|r| > 1\}}$ in dimension $d \ge 10^6$, the supremal realizable intensity $\bar\rho(d)$ satisfies
+\[
+0 \;\le\; 1 - 2^d v_d \bar\rho(d) \;\le\; 10^{104} d^{1/4}(16/27)^{d/4} \;\le\; e^{-0.13 d},
+\]
+where $v_d$ is the volume of a ball of diameter $1$, and every positive normalized intensity up to one minus the displayed deficit bound is attained by a stationary simple point process with finite dependence range.
+
+Second, for every finite abelian group $\Gamma$ and symmetric forbidden set $B = -B \ni 0$ of size $D$ with overlap parameter $L = \eta_{\ext} + \eta_{\core} + \|I\|_2 \le e^{-10000}$ (with no extra size condition on $|\Gamma|$), $\Cay(\Gamma, \Gamma \setminus B)$ admits a fractional $K_n$-decomposition for every integer $2 \le n \le (1 - 20\delta)|\Gamma|/D$, where $\delta$ has order $L\sqrt{\log(1/L)}$ or $L\log(1/L)$. Small overlaps thus restore asymptotically the folklore minimum-degree threshold refuted for general graphs; on Hamming balls in $\F_2^m$ of fixed relative radius $\rho \in (0, 1/2)$, for fixed $0 < \gamma < \gamma_0(\rho)/2$ and all sufficiently large $m$, this yields random binary codes of every integer size from $2$ through $\lfloor (1 - e^{-\gamma m})U \rfloor$ (where $U = 2^m / |B_m(\lfloor \rho m \rfloor)|$) with identical probabilities on all allowed codeword pairs. Third, for every $d \ge 1$ and measurable even $g \colon \R^d \to [0, 1]$ vanishing near the origin with $\int (1 - g) < \infty$, $(\rho, g)$ is realizable on $\R^d$ (and analogously on $\Z^d$) whenever $\rho \int (1 - g) < c_1 = (\sqrt{1+\mu} - 1)/\mu \approx 0.4657703$, where $\mu = (7\sqrt{7} - 10)/27$, raising the uniform bound $1/e$ by $26.6\%$. For the unit step, $c_1$ exceeds the Fern\'andez--Procacci--Scoppola sufficient bound in every dimension $d \ge 4$. We draw no conclusion about the true Mayer radius. Kuna, Lebowitz, and Speer exclude $c = 1$ in dimension one. Our construction leaves the endpoint unresolved in higher dimensions.
+\end{abstract}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+Vanoni, Guo, and Torquato~\cite[Section~1, p.~3]{VGT2026} discuss the realizability of the unit-step pair correlation function up to packing fraction $2^{-d}$ in connection with ghost random sequential addition (ghost RSA) and high-dimensional decorrelation. The distinction between asymptotic decorrelation and exact realizability in a fixed dimension is essential here. At saturation ($t = \infty$), the exterior pair correlation of ghost RSA equals $1/(1 - I/2)$, where $I(x)$ is the fractional overlap volume of two exclusion balls separated by $x$. Although $1/(1 - I/2)$ converges uniformly to $1$ on $\{|x| > 1\}$ as $d \to \infty$, it strictly exceeds $1$ on the shell $1 < |x| < 2$ in every fixed dimension, and its integrated exterior excess in exclusion-volume units converges to $1/2$ rather than $0$. Equivalently, the structure factor at the origin approaches $S_X(0) \to 1/2$ instead of the exact unit-step value $0$ at normalized intensity $1$. Pointwise convergence therefore settles no fixed dimension. In this paper we construct stationary point processes whose exterior pair correlation is \emph{identically} $1$ in every sufficiently large dimension, with an exponentially small loss in normalized intensity.
+
+Throughout, write $v_d$ for the Lebesgue volume of a Euclidean ball of \emph{diameter $1$} in $\R^d$, so that the unit-radius exclusion ball has volume $V_d = 2^d v_d$, matching the convention of Kuna, Lebowitz, and Speer~\cite[Appendix~1, (8.1)--(8.2)]{KLS2007}. Let $\bar\rho(d)$ be the supremum of Lebesgue intensities $\rho > 0$ for which there exists a stationary simple point process on $\R^d$ with ordered second factorial density $\rho^2 \one_{\{|x - y| > 1\}}$. The normalized intensity is $c = V_d \rho = 2^d v_d \rho$, and the corresponding sphere-packing fraction is $v_d \rho = 2^{-d} c$. Nonnegativity of the structure factor at the origin forces $V_d \bar\rho(d) \le 1$, whereas Kuna, Lebowitz, and Speer~\cite[Theorem~3.1]{KLS2007} established the uniform lower bound $V_d \bar\rho(d) \ge e^{-1} \approx 0.367879$ for every $d \ge 1$ via uniform finite-volume analyticity with inserted roots (with improvements in low dimensions by Fern\'andez, Procacci, and Scoppola~\cite{FPS2007}). Further background on ghost RSA, explicit lattice realizability, and the truncated moment formulation of realizability appears in Torquato and Stillinger~\cite{TS2006}, Caglioti, Infusino, and Kuna~\cite{CIK2016}, and Kuna, Lebowitz, and Speer~\cite{KLS2011}.
+
+\subsection{High-dimensional unit-step realizability}
+
+Our first main theorem shows that $2^d v_d \bar\rho(d)$ approaches the upper limit $1$ at an exponential rate in the dimension $d$.
+
+\begin{theorem}[Exponential High-Dimensional Unit-Step Realizability]\label{thm:euclidean}
+For every integer $d \ge 10^6$,
+\begin{equation}\label{eq:thm1}
+0 \;\le\; 1 - 2^d v_d \bar\rho(d) \;\le\; 10^{104} d^{1/4} (16/27)^{d/4}.
+\end{equation}
+Every positive normalized intensity up to $1$ minus the upper bound in~\eqref{eq:thm1} is attained by a stationary simple point process on $\R^d$ with finite dependence range. In particular,
+\[
+1 - 2^d v_d \bar\rho(d) \;\le\; e^{-0.13 d} \qquad (d \ge 10^6),
+\]
+and every exponent $\kappa < \frac{1}{4}\log(27/16) \approx 0.130812$ satisfies $1 - 2^d v_d \bar\rho(d) \le e^{-\kappa d}$ for all sufficiently large $d$.
+\end{theorem}
+
+The prefactor $10^{104}$ and starting dimension $10^6$ are deliberately conservative; we prove an explicit exponential upper bound on the deficit $1 - 2^d v_d \bar\rho(d)$ and make no claim of optimality for either the prefactor or the exponent. Kuna, Lebowitz, and Speer~\cite[Appendix~1]{KLS2007} exclude $c = 1$ in dimension one. Our construction leaves the endpoint unresolved in higher dimensions.
+
+\subsection{Abelian Cayley graphs, folklore thresholds, and binary codes}
+
+The construction behind Theorem~\ref{thm:euclidean} is a general theorem on finite abelian groups that requires no Euclidean geometry beyond smallness of two overlap parameters.
+
+\begin{theorem}[Fractional Clique Decompositions from Small Overlaps]\label{thm:group}
+Let $\Gamma$ be a finite abelian group and let $B = -B \ni 0$ be a symmetric forbidden subset of size $D = |B|$. Equip $\Gamma$ with the normalized counting measure $\lambda(\{x\}) = 1/D$, put $U = |\Gamma|/D$, and identify sets with their indicators. Set $E = 1 - B$, $I = B * B$ with convolution against $\lambda$ (so $I(x) = |B \cap (B + x)|/D$), and define
+\[
+\eta_{\ext} = \max_{x \notin B} I(x), \qquad \eta_{\core} = \int B I \, d\lambda, \qquad h = \eta_{\ext} + \eta_{\core},
+\]
+with $\eta_{\ext} = 0$ if $B = \Gamma$. Put
+\begin{equation}\label{eq:delta-def}
+L = h + \|I\|_2, \qquad r = \log(1/L), \qquad
+\delta = 10^{100} L \begin{cases}
+\sqrt{r}, & h \le L / r^2, \\
+r, & h > L / r^2.
+\end{cases}
+\end{equation}
+If $L \le e^{-10000}$, then the simple allowed Cayley graph $\Cay(\Gamma, \Gamma \setminus B)$ admits a fractional $K_n$-decomposition for every integer
+\begin{equation}\label{eq:n-range}
+2 \;\le\; n \;\le\; (1 - 20\delta) U.
+\end{equation}
+Moreover, the unconditioned construction produces a random clique in $\Cay(\Gamma, \Gamma \setminus B)$ of normalized intensity at least $1 - 4\delta$ whose vertex indicators are pairwise independent on every allowed pair.
+\end{theorem}
+
+Here a fractional $K_n$-decomposition of a simple graph $G$ is an assignment of nonnegative weights to the $n$-cliques of $G$ whose sum over cliques containing each edge equals $1$. Because $h \le L \le 2\sqrt{h}$ whenever $h \le 1$ (Section~\ref{sec:geometry}), an $h$-only sufficient hypothesis is $0 < h \le e^{-20002}$, with $20\delta$ in~\eqref{eq:n-range} replaced by $10^{102}\sqrt{h}\log(1/h)$. Crucially, Theorem~\ref{thm:group} imposes \emph{no additional size condition} on $|\Gamma|$ beyond $L \le e^{-10000}$ (which automatically forces $U \ge \|I\|_2^{-2} \ge L^{-2}$). Thus along any sequence $(\Gamma_k, B_k)$ with $\eta_{\ext}, \eta_{\core} \to 0$, fractional $K_n$-decompositions exist eventually for every $2 \le n \le (1 - \varepsilon)U$ and every fixed $\varepsilon > 0$.
+
+\paragraph{Combinatorial context.}
+Theorem~\ref{thm:group} sits directly against three benchmarks in the fractional clique decomposition literature:
+\begin{itemize}[nosep]
+\item Montgomery~\cite[Theorem~1.3]{Montgomery2017} proves that every graph on $N$ vertices with minimum degree at least $(1 - \frac{1}{100 n})N$ has a fractional $K_n$-decomposition (for $n \ge 4$). Since $\Cay(\Gamma, \Gamma \setminus B)$ is $(|\Gamma| - D)$-regular with $D/|\Gamma| = 1/U$, Montgomery's bound already covers $4 \le n \le U/100$ for every $B$ (and the uniform bound $P_n(0.428/n)$ of~\cite{Kurz2026Frac} cited in Section~\ref{sec:all-dim} already covers $4 \le n \le 0.428 U$). The gain over Montgomery opened by Theorem~\ref{thm:group} is therefore $U/100 < n \le (1 - 20\delta)U$ (and similarly above $0.428 U$).
+\item The folklore minimum-degree threshold $1 - \frac{1}{n+1}$ corresponds here to $n \le U - 1$. Delcourt, Henderson, Lesgourgues, and Postle~\cite{DHLP2025} recently refuted that folklore threshold for every $n \ge 4$, proving that for large $n$ it fails by a factor approaching $(1 + \sqrt{2})/2$ via blow-ups with disconnected complements. Theorem~\ref{thm:group} shows that \emph{small overlaps restore the folklore threshold asymptotically}. In Section~\ref{sec:c5}, a $C_5$ blow-up example (whose forbidden graph is disconnected, sharing the mechanism of~\cite{DHLP2025}) demonstrates why controlling only the core overlap $\eta_{\core}$ fails above $c \approx 0.9117$.
+\item Joos and Smith~\cite{JoosSmith2026} establish a deterministic fractional $K_r$-decomposition theorem under strong clique-regularity assumptions for fixed clique size $r$; their framework does not address clique orders $n$ growing proportionally to $U$.
+\end{itemize}
+
+The next proposition records two sharpness boundaries for Theorem~\ref{thm:group}, proved in Section~\ref{sec:cor-prop-proofs}. Let $\widehat{B}(\chi) = D^{-1}\sum_{x \in B} \chi(x)$ for each character $\chi$ of $\Gamma$.
+
+\begin{proposition}[Spectral Upper Limit and Loss Lower Bound]\label{prop:sharpness}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+\item If $\Cay(\Gamma, \Gamma \setminus B)$ admits a fractional $K_n$-decomposition, then
+\begin{equation}\label{eq:spectral-upper}
+n \;\le\; 1 + \frac{U - 1}{\max_{\chi \neq 1} \widehat{B}(\chi)}
+\end{equation}
+whenever $\max_{\chi \neq 1} \widehat{B}(\chi) > 0$. In particular, if the forbidden graph $\Cay(\Gamma, B \setminus \{0\})$ is disconnected, then $\max_{\chi \neq 1}\widehat{B}(\chi) = 1$ and $n \le U$, so $(1 - o(1))U$ in Theorem~\ref{thm:group} is asymptotically sharp in that class. For other forbidden sets (for example, when $\max_{\chi \neq 1}\widehat{B}(\chi) < 1$), condition~\eqref{eq:spectral-upper} permits $n > U$, and we do not claim that $(1 - o(1))U$ is optimal for every $B$.
+\item Consider $\Gamma = \Gamma_1 \times \Z_J$ with $B \subset \Gamma_1 \times \{0\}$, $U_1 = |\Gamma_1|/D$, and $J \to \infty$. Take $\Gamma_1 = \F_2^k$, include $0 \in B$, and sample all other sites independently with probability $p = (k + 1/2)^{-1}$. With high probability as $k \to \infty$, one has $U_1 = k + 1/2 + o(1)$, $h = O(p)$, and $L^2 \sim p$, yet for every fixed $0 < x < (\sqrt{2} - 1)/2$ and $n = \lfloor J(U_1 - x) \rfloor$ fractional $K_n$-decompositions fail for all large $k$ and $J$. Letting $x$ approach $(\sqrt{2} - 1)/2$ from below diagonally gives relative deficit $1 - n/U \ge (\frac{\sqrt{2} - 1}{2} - o(1)) L^2$, so the relative loss in Theorem~\ref{thm:group} cannot in general be improved to $o(L^2)$.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Coding-theory application: Hamming balls in $\F_2^m$.}
+Let $B_m(R) = \{x \in \F_2^m : |x| \le R\}$ denote the binary Hamming ball of radius $R$ and volume $D = \sum_{j=0}^R \binom{m}{j}$. An $n$-clique in $\Cay(\F_2^m, \F_2^m \setminus B_m(R))$ is precisely a binary code $C \subset \F_2^m$ of size $n$ and minimum Hamming distance at least $R + 1$, and $U = 2^m / |B_m(R)|$ is the Gilbert--Varshamov lower bound for minimum distance $R + 1$. An elementary coordinatewise tilting bound (proved in Section~\ref{sec:cor-prop-proofs}) shows that both $\eta_{\ext}$ and $\eta_{\core}$ decay exponentially in $m$ for every fixed relative radius $\rho \in (0, 1/2)$, giving the following immediate consequence of Theorem~\ref{thm:group}.
+
+\begin{corollary}[Binary Codes with Uniform Allowed-Pair Marginals]\label{cor:hamming}
+Fix $0 < \rho < 1/2$ and set $\alpha_\rho = 2\sqrt{\rho(1-\rho)} < 1$ and $\gamma_0(\rho) = -\log\bigl(1 - \rho(1 - \alpha_\rho)\bigr) > 0$. For every $0 < \gamma < \gamma_0(\rho)/2$, all sufficiently large $m$, and every integer
+\[
+2 \;\le\; n \;\le\; (1 - e^{-\gamma m})\,\frac{2^m}{|B_m(\lfloor \rho m \rfloor)|},
+\]
+there exists a probability distribution on binary codes $C \subset \F_2^m$ of size $n$ and minimum Hamming distance at least $\lfloor \rho m \rfloor + 1$ in which every unordered pair $\{x, y\} \subset \F_2^m$ at Hamming distance exceeding $\lfloor \rho m \rfloor$ occurs with the exact same probability $n(n - 1)/\bigl(2^m(2^m - |B_m(\lfloor \rho m \rfloor)|)\bigr)$.
+\end{corollary}
+
+\subsection{Uniform all-dimension realizability for general pair correlations}
+
+Theorem~\ref{thm:euclidean} requires $d$ to be large and specializes to the unit-step indicator. Our third main theorem applies in \emph{every} dimension $d \ge 1$ and to \emph{arbitrary} measurable even pair correlations $g \in [0, 1]$ vanishing near the origin, improving the uniform Kuna--Lebowitz--Speer bound $1/e \approx 0.367879$ by $26.6\%$.
+
+\begin{theorem}[Uniform All-Dimension Realizability]\label{thm:all-dim}
+Set $\mu = \frac{7\sqrt{7} - 10}{27} \approx 0.315565$ and
+\[
+c_1 \;=\; \frac{\sqrt{1 + \mu} - 1}{\mu} \;\approx\; 0.4657703.
+\]
+\begin{enumerate}[label=(\alph*),nosep]
+\item \emph{(Continuum $\R^d$.)} Let $d \ge 1$, $\rho > 0$, and let $g \colon \R^d \to [0, 1]$ be measurable and even ($g(-z) = g(z)$ a.e.) such that $g(z) = 0$ for a.e.\ $z$ with $\|z\|_\infty < r_0$ (for some $r_0 > 0$) and $v := \int_{\R^d}(1 - g(z))\,dz < \infty$. If $\rho v < c_1$, then there exists a simple translation-invariant point process $\Psi$ on $\R^d$ of intensity $\rho$ whose second factorial moment measure has Lebesgue density $\rho^2 g(x - y)$.
+\item \emph{(Lattice $\Z^d$.)} Let $d \ge 1$, $\rho \in (0, 1)$, and let $g \colon \Z^d \to [0, 1]$ be even with $g(0) = 0$ and $v := \sum_{z \in \Z^d}(1 - g(z)) < \infty$. If $\rho v < c_1$, then there exists a translation-invariant lattice gas $\Psi \in \{0, 1\}^{\Z^d}$ with $\Prob(0 \in \Psi) = \rho$ and $\Prob(x, y \in \Psi) = \rho^2 g(x - y)$ for all distinct $x, y \in \Z^d$.
+\end{enumerate}
+In particular, the Euclidean unit-step pair correlation is realizable in every dimension $d \ge 1$ whenever $2^d v_d \rho < c_1$.
+\end{theorem}
+
+Theorem~\ref{thm:all-dim} is proved in Section~\ref{sec:all-dim} by two steps. First, we sharpen the asymptotic minimum-degree fractional clique decomposition bound of~\cite{Kurz2026Frac} from $c_0 = (\sqrt{352} - 16)/6 \approx 0.460277$ to $c_1 \approx 0.4657703$ using its coupled step-transfer theorem (note that invoking Theorem~B(5) of~\cite{Kurz2026Frac} directly already yields Theorem~\ref{thm:all-dim} with $c_0 \approx 0.460277$). Second, we transfer weighted fractional clique decompositions on exact cell-averaged torus graphs to continuum and lattice point processes via a completely deterministic construction (requiring no random blowups), periodic repetition, and vague-topology tightness. For the unit step, Section~\ref{sec:benchmarks} proves analytically (without simulation) that $c_1$ exceeds the Fern\'andez--Procacci--Scoppola sufficient bound~\cite{FPS2007} in every dimension $d \ge 4$. We draw no conclusion about the true Mayer radius.
+
+\paragraph{Proof strategy for Theorems~\ref{thm:euclidean} and~\ref{thm:group}.}
+Starting from finite-time ghost RSA, we apply a local linear score on ghost points whose polynomial kernel cancels the principal covariance error while keeping its coefficient sum bounded uniformly as the normalized intensity tends to $1$. A second polynomial approximates the inverse of the linearized exterior covariance operator, and finitely many deterministic updates drive the signed exterior error far below the available matching budget without paying the volume of the dependence neighborhood. To pass from signed weights to nonnegative thinning probabilities, we combine a time-ordered Poisson martingale (with a location-only vacancy moment bound) and a common-input Poisson covariance interpolation identity; neither estimate pays the support volume, and only cumulants through order four enter. An isolated-edge random matching with correlated pair survival coins then cancels both signs of the remaining exterior error identically. On finite abelian groups, a two-range conditioning bound, pairwise-independent bounded-loss block flags, and a quadratic size tilt with uniform subsampling yield fixed-size cliques and exact fractional $K_n$-decompositions.
+
+\section{Common Setting, Geometry, and Ghost Input}\label{sec:setting}
+
+We work uniformly in three settings: Euclidean space $\R^d$ with $d\lambda = dx / V_d$ and $B$ the closed unit ball; a finite abelian group $\Gamma$ with $\lambda(\{x\}) = 1/D$ and symmetric $B = -B \ni 0$ of size $D$; and a flat cubic torus $(\R/\ell\Z)^d$ with invariant volume normalized by the unit ball. Convolutions, densities, and $L^p$ norms are taken with respect to $\lambda$, with maxima replaced by essential suprema on continuous spaces. Write $\dd = \delta_0$ for the convolution identity, distinguishing it from $D$ and the scalar $\delta$. A density also denotes its measure. An ordered factorial density always counts distinct points. Reduced translation-invariant measures are obtained by factoring out $\lambda(dx)$ at an anchor $x$ and recording displacements for the remaining arguments. In particular, for intensity $a$ and pair density $f$, the reduced ordinary covariance is
+\[
+C \;=\; a \dd + (f - a^2)\lambda.
+\]
+On finite groups this includes the subtraction at displacement $0$. Weighted measures carry their own ordinary diagonal, and exterior restrictions (multiplication by $E = 1 - B$) exclude that diagonal. Equalities of densities hold almost everywhere in continuum settings and at every site on a finite group.
+
+\subsection{Overlap geometry}\label{sec:geometry}
+
+Since $0 \le I \le 1$ and $\int I \, d\lambda = 1$,
+\[
+\|I\|_2^2 \;\le\; \int B I \, d\lambda + \eta_{\ext} \int E I \, d\lambda \;\le\; h, \qquad
+\|B^{*3}\|_\infty \;\le\; \|B\|_2 \|I\|_2 \;\le\; \sqrt{h}.
+\]
+Splitting $\int B(x - y) I(y)\,d\lambda(y)$ into $y \in B$ (cost at most $\eta_{\core}$) and $y \notin B$ (cost at most $\eta_{\ext}$) yields the stronger uniform bounds
+\begin{equation}\label{eq:geom}
+\|B^{*j}\|_\infty \;\le\; h \;\; (j \ge 3), \qquad
+\|B^{*j}\|_2 \;\le\; \|I\|_2 \;\; (j \ge 2), \qquad
+\int B B^{*j}\,d\lambda \;\le\; h \;\; (j \ge 2).
+\end{equation}
+Here convolution by $B$ averages, and no radial monotonicity enters. In particular, $h \le L \le 2\sqrt{h}$ whenever $h \le 1$, and in finite volume Cauchy--Schwarz gives $1 = \bigl(\int I \, d\lambda\bigr)^2 \le U \|I\|_2^2$, whence $U \ge \|I\|_2^{-2} \ge L^{-2}$. These inequalities and monotonicity of $x \log(1/x)$ near $0$ imply the $h$-only version stated after Theorem~\ref{thm:group}.
+
+\subsection{Parameters and constant ledger}\label{sec:params}
+
+Throughout Sections~\ref{sec:setting}--\ref{sec:euclidean}, assume $L \le e^{-10000}$ so $r = \log(1/L) \ge 10000$. Using~\eqref{eq:delta-def}, set
+\begin{equation}\label{eq:params}
+a = p = q = 1 - \delta, \qquad \beta = \delta, \qquad t = -\log \delta \le r, \qquad
+N = \lceil 100 r / \delta \rceil, \qquad k_* = \lceil 30 r \rceil.
+\end{equation}
+In particular, $a > 0.99$, $0 < \delta < 10^{-6}$, $h \le L$, and $L^2 \le 4h$. For ease of reference, Table~\ref{tab:constants} collects the principal constants appearing in the estimates below. Smaller numerical constants are readily available, but nothing in the proofs depends on optimizing them.
+
+\begin{table}[htbp]
+\centering
+\caption{Ledger of principal constants used in Sections~\ref{sec:setting}--\ref{sec:euclidean}. Every constant through $10^{38}$ is uniform in $t$ and $N$ except the explicit $r^4$ factors in~\eqref{eq:add-one-sq}; tail estimates use $t \le r = \log(1/L)$ and $r \ge 10000$.}\label{tab:constants}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Constant & Quantity bounded & Location \\
+\midrule
+$10^{10}$ & Fourth moment $\E(1 + |H(x)|)^4$ under $\le 10$ insertions & \eqref{eq:insertions} \\
+$10^{18} r^4,\ 10^{18} r^4 L^{100}$ & Squared add-one variation $\E\|DW_b\|_\TV^2$, $\E\|D\mathcal{R}\|_\TV^2$ & \eqref{eq:add-one-sq} \\
+$10^{26}$ & Cumulant variation majorant $M$ (orders $2 \le j \le 4$, $\le 2$ anchors) & Section~\ref{sec:cumulants} \\
+$10^{30}$ & Nonlinear error $\|\mathcal{D}(K)\|_*$ and its Lipschitz constant & \eqref{eq:D-bounds} \\
+$10^{34} h$ & Initial exterior residual $\|g(K_0)\|_*$ & \eqref{eq:init-res} \\
+$10^{37} h/\sqrt{\delta}$ & Induction invariant on $b_* = \|T_K - F_0^\circ\|_\TV$ (base $b_* \le 8h$) & Section~\ref{sec:iter} \\
+$10^{38} h,\ 10^{38} L$ & Final kernel bounds $\|K\|_\infty$ and $\|K\|_2$ ($A_\infty, A_2$) & \eqref{eq:final-K} \\
+$10^{44} h/\delta,\ 10^{72} h/\sqrt{\delta}$ & Contraction factors in one iterative correction step & \eqref{eq:contract} \\
+$10^{100} L\{\sqrt{r}, r\}$ & Deficit scale $\delta$ in Theorem~\ref{thm:group} & \eqref{eq:delta-def} \\
+$10^{102} \sqrt{h}\log(1/h)$ & $h$-only replacement for $20\delta$ in Theorem~\ref{thm:group} & Section~\ref{sec:intro} \\
+$10^{104} d^{1/4}(16/27)^{d/4}$ & Explicit Euclidean deficit bound for $d \ge 10^6$ & \eqref{eq:thm1} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ghost attempts and reduced covariance}\label{sec:ghost}
+
+Let $\Pi$ be a Poisson point process of intensity $\mu = d\lambda \, ds$ on space-time points $(x, s)$ with $0 < s < t$. Retain an attempt $(x, s)$ as a \emph{ghost} if no earlier attempt of $\Pi$ lies in $(x + B) \times [0, s)$. Write $X$ for the resulting spatial ghost measure and $\xi = X - a\lambda$ for its centered version. By the Mecke--Slivnyak formula for Poisson processes, the expectation of a sum over $j$ ordered distinct attempts equals the $\mu^j$-integral of the expected summand with those $j$ attempts inserted into an independent copy of $\Pi$ (independent marks are included by adjoining them to $\mu$).
+
+The joint marked factorial density of $j$ ghosts is therefore
+\begin{equation}\label{eq:marked-density}
+\prod_{i < \ell} E(x_i - x_\ell)\,\exp\!\left[-\mu\!\left(\bigcup_{i=1}^j (x_i + B) \times [0, s_i)\right)\right].
+\end{equation}
+This formula holds on finite groups as well, since repeat sites are forbidden by $0 \in B$. Because the union measure in~\eqref{eq:marked-density} is at least $\max_i s_i$, integrating $e^{-\max_i s_i}$ over $[0, t)^j$ bounds every spatial $j$-point factorial density by $j!$. For $j = 1$, the intensity is $a = 1 - e^{-t}$. For $j = 2$ at an exterior displacement $x \notin B$, the pair density is $\int_0^t \int_0^t e^{-s - v + \min(s, v) I(x)}\,ds\,dv$. Setting
+\[
+m \;=\; \frac{1}{a}\int_0^t (e^{-v} - e^{-t})^2\,dv, \qquad P(z) \;=\; 1 - a z + m z^2,
+\]
+integrating $\min(s, v)$ over its level sets shows that the linear coefficient in $I(x)$ is $a m$, while the positive remainder of degree at least $2$ in $I$ is bounded above by the $t = \infty$ remainder $2/(2 - I) - 1 - I/2 = I^2 / (4 - 2I) \le I^2/2$. Hence
+\begin{equation}\label{eq:CX}
+C_X = a P(B) + R_X, \qquad \|R_X\|_1 \le 2h, \qquad \|R_X\|_\infty \le 1, \qquad \|E R_X\|_\infty \le h^2, \qquad \|C_X\|_\TV \le 4,
+\end{equation}
+where constant terms in polynomials of $B$ evaluate as multiples of $\dd$. On the core $B$, $R_X$ equals $-a m I$, while on the exterior $E$, $0 \le f_X - a^2 \le I$. In particular, the integrated exterior excess equals $a m + O(h)$ with absolute error at most $2h$. Sending $t \to \infty$ gives $a = 1$ and $m = 1/2$, confirming the introductory remark that saturated ghost RSA has integrated exterior excess tending to $1/2$ and structure factor $S_X(0) \to 1/2$.
+
+\subsection{Uniform ordinary cumulants with one and two anchors}\label{sec:cumulants}
+
+We establish a dimension- and time-independent variation bound on the reduced ordinary cumulants $\kappa_j$ of $\xi$ for $2 \le j \le 4$.
+
+\begin{lemma}[Uniform Cumulant Variation]\label{lem:cumulants}
+For $2 \le j \le 4$, the reduced ordinary cumulant $\kappa_j$ of $\xi$ has total variation at most $M = 10^{26}$. If two specified arguments are anchored at an exterior separation $z \notin B$, the remaining measure after factoring out $\lambda(dx)\lambda(dz)$ has total variation at most $M$, and at most $M h$ for $j = 2, 3$ (in fact also for $j = 4$).
+\end{lemma}
+
+\begin{proof}
+Expand the void exponent in~\eqref{eq:marked-density} by inclusion--exclusion and factor out $\prod_{i=1}^j e^{-s_i}$. Alongside each pairwise factor $E(x_i - x_\ell) = 1 - B(x_i - x_\ell)$, introduce $1 + u_A$ for every label subset $A$ of size $|A| \ge 2$, where
+\[
+J_A \;=\; \int \prod_{i \in A} B(x_i - w)\,d\lambda(w), \qquad
+u_A \;=\; \exp\!\left\{(-1)^{|A|}\min_{i \in A} s_i\, J_A \prod_{\{i,\ell\}\subset A} E(x_i - x_\ell)\right\} - 1.
+\]
+Including the extra exterior product $\prod_{\{i,\ell\}\subset A} E(x_i - x_\ell)$ leaves~\eqref{eq:marked-density} unchanged on every subset of labels, because any forbidden pair already forces $\prod_{i < \ell} E(x_i - x_\ell) = 0$. Whenever $u_A \neq 0$, all pairs in $A$ are exterior, so $J_A \le \eta_{\ext} \le h$ and the exponent in $u_A$ has absolute value at most $h \sum_{i \in A} s_i$. This prevents any $e^{O(t)}$ loss.
+
+Expand the product over pairs and subsets $A$. Every term factors uniquely over its connected components, so by the moment--cumulant recursion the factorial cumulant is precisely the sum over connected selections. For $j \le 4$, at most $11$ subsets $A$ of size $\ge 2$ exist, and $11 h \le 1/2$. Putting $S = \sum_{i=1}^j s_i$ and applying $|e^v - 1| \le |v| e^{|v|}$, the absolute integrand of each connected term is bounded by
+\[
+e^{-S/2}(1 + S)^{11} \prod_{\text{selected}} B(x_i - x_\ell) \prod_{\text{selected}} J_A.
+\]
+Assign each selected $J_A$ its own integration vertex $w_A$ connected by $B$-edges to the labels in $A$, and drop edges to a spanning tree. With one anchor, integrating from the leaves inward costs $1$ per vertex. With two anchors at exterior separation $z \notin B$, integrating off the unique path between them leaves $B^{*\ell}(z)$, where $\ell$ is the path length; on the exterior, this is $0$ for $\ell = 1$, at most $\eta_{\ext}$ for $\ell = 2$, and at most $h$ for $\ell \ge 3$ by~\eqref{eq:geom}.
+
+Ordinary cumulants are sums of factorial cumulants over set partitions with coordinates in each block identified (as seen by substituting $e^f - 1$ into the factorial generating series through degree $4$). Identification preserves the one-anchor bound. For two exterior anchors, any partition placing both anchors in the same block contributes $0$ because $z \notin B$ (so $z \neq 0$), and all remaining partitions preserve the path bound $\le h$. Order $1$ contributes $a$, and centering affects only order $1$. Counting at most $15$ partitions, at most $2^{6 + 11} = 2^{17}$ selections, and integrating $e^{-S/2}(1 + S)^{11}$ over $[0, \infty)^j$ gives the explicit uniform majorant
+\[
+15 \cdot 2^{17} \max_{1 \le j \le 4} \sum_{i=0}^{11} \binom{11}{i} 2^{i + j} \frac{(i + j - 1)!}{(j - 1)!} \;<\; 10^{26} \;=\; M. \qedhere
+\]
+\end{proof}
+
+\section{Polynomial Filters}\label{sec:filters}
+
+Substituting $y = 1 - e^{-v}$ in the definition of $m$ gives
+\[
+m \;=\; \frac{1}{a}\int_0^a \frac{(a - y)^2}{1 - y}\,dy \;=\; 2 \sum_{j \ge 2} \frac{a^j}{(j - 1)j(j + 1)}.
+\]
+The first term is $a^2/3$ and the sum at $a = 1$ telescopes to $1/2$. Consequently $a^2/3 < m < a^2/2 < 1/2$, so $4m > a^2$ and the two roots of $P(z) = 1 - az + mz^2$ are nonreal complex conjugates of modulus $1/\sqrt{m} > \sqrt{2}$. Define the analytic functions
+\[
+F(z) \;=\; \sqrt{\frac{1 - az}{P(z)}}, \qquad G(z) \;=\; \bigl((1 - az) P(z)\bigr)^{-1/2}
+\]
+with $F(0) = G(0) = 1$, and let $F_N, G_N$ be their Taylor polynomials of degree $N$. Then $F'(0) = 0$, $P F^2 = 1 - az$, and $P F G = 1$.
+
+For a power series $J(z) = \sum_{i \ge 0} j_i z^i$, define the weighted $\ell^1$ norm $|J|_s = \sum_{i \ge 0} |j_i| s^i$. This norm is submultiplicative, and evaluating $J(B)$ costs at most $|J|_1$ in total variation. Factoring $P(z) = (1 - \alpha z)(1 - \bar\alpha z)$ with $|\alpha| = \sqrt{m} < a/\sqrt{2}$ yields
+\[
+|P^{-1/2}|_{1/a} \;\le\; \bigl(1 - \sqrt{m}/a\bigr)^{-1} \;<\; 4, \qquad |(1 - az)^{1/2}|_{1/a} \;=\; 2,
+\]
+where the second identity holds because all nonconstant coefficients of $(1 - u)^{1/2}$ are negative and sum to $-1$ at $u = 1$ by monotone convergence. Writing $F_N(z) = 1 + \sum_{j=2}^N p_j z^j$, it follows that
+\[
+|F|_{1/a} \;\le\; 8, \qquad A := a^{-1}\sum_{j=2}^N |p_j| \;\le\; 10, \qquad |G|_1 \;\le\; \frac{4}{\sqrt{\delta}}.
+\]
+Crucially, the coefficient sum $A$ remains uniformly bounded as $\delta \downarrow 0$; only the truncation degree $N$ grows. At radius $s = 1 + \delta/2$, we have $1 - as = \delta - (1-\delta)\delta/2 > \delta/2$, $|P^{-1/2}|_s < 4$, and hence $|G|_s \le 6/\sqrt{\delta}$ with $\log s \ge \delta/3$. Bounding the tail coefficients via $|J - J_N|_1 \le s^{-N} |J|_s$ gives
+\begin{equation}\label{eq:trunc}
+\begin{aligned}
+|F - F_N|_1 &\;\le\; 8 e^{-N\delta}, &
+|G - G_N|_1 &\;\le\; 6 \delta^{-1/2} e^{-N\delta/3}, \\
+\epsilon_N := |P F_N^2 - (1 - az)|_1 &\;\le\; 400 e^{-N\delta}, &
+|P F_N G_N - 1|_1 &\;\le\; 300 \delta^{-1/2} e^{-N\delta/3}.
+\end{aligned}
+\end{equation}
+By~\eqref{eq:params}, $N\delta \ge 100 r$, so both polynomial residuals in~\eqref{eq:trunc} are at most $L^{30}$.
+
+\section{Signed Covariance and Finite Iterative Correction}\label{sec:signed}
+
+For a bounded even compactly supported kernel $K$ satisfying $K = E K$ (so $K$ vanishes on $B$, and in particular $K(0) = 0$), set
+\[
+H = K * \xi, \qquad W = (1 + H)X, \qquad Q = H\xi, \qquad T_K = \dd + a K.
+\]
+Then $W = a\lambda + T_K * \xi + Q$, and its true intensity is $a + \int K \, dC_X$. Define the exterior covariance residual $g(K) = E C_W$ (a density) and the joint norm $\|g\|_* = \max(\|g\|_1, \|g\|_\infty)$.
+
+\subsection{Nonlinear error terms}\label{sec:error-terms}
+
+Write $D_K = \Cov(\xi, Q)$ in reduced form and $V_K = \Cov(Q, Q)$. Because $T_K$ is even,
+\begin{equation}\label{eq:CW}
+C_W \;=\; T_K^{*2} * C_X + T_K * (D_K + \check D_K) + V_K,
+\end{equation}
+where $\check D_K(z) = D_K(-z)$. This covariance is centered at the true mean of $W$, and no estimate below depends on the support radius of $K$.
+
+Put $u = \|K\|_\infty$ and $b = \|K\|_1$. By Lemma~\ref{lem:cumulants},
+\[
+\|D_K\|_\TV \;\le\; M \min(u, h b), \qquad \|E D_K\|_\infty \;\le\; M h u.
+\]
+Indeed, the reduced third ordinary cumulant carries one factor $K(y - v)$: anchoring $x$ gives $M u$, anchoring $y, v$ at exterior separation (since $K = E K$) and integrating $|K|$ gives $M h b$, and anchoring $x, y$ at exterior separation gives $M h u$.
+
+For the bilinear form $V(K, J) = \Cov((K * \xi)\xi, (J * \xi)\xi)$ with $v = \|J\|_\infty$, Wick expansion of the fourth moment into the fourth ordinary cumulant plus pairings of covariances yields
+\begin{equation}\label{eq:V-bilinear}
+\|V(K, J)\|_\TV \;\le\; M u v + 32 u \|J\|_1, \qquad
+\|E V(K, J)\|_\infty \;\le\; M u v + 4 h u \|J\|_1 + 16 u v.
+\end{equation}
+To verify~\eqref{eq:V-bilinear}: the fourth cumulant costs at most $M u v$ by Lemma~\ref{lem:cumulants}; with factors $K(x - v_1)J(y - v_2)$, the pairing $(x, v_1)(y, v_2)$ cancels the product of means; each of the two other pairings costs at most $\|C_X\|_\TV^2 u \|J\|_1 \le 16 u \|J\|_1$ in total variation; at exterior separation $x - y \notin B$, the pairing $(x, y)(v_1, v_2)$ uses $\|E C_X\|_\infty \le h$ from~\eqref{eq:CX} to cost at most $4 h u \|J\|_1$, while the crossed pairing $(x, v_2)(y, v_1)$ is a product of two filtered covariances bounded by $16 u v$. The same bounds hold with $K$ and $J$ exchanged.
+
+Setting $\mathcal{D}(K) = E[T_K * (D_K + \check D_K) + V_K]$, the bounds above imply
+\begin{equation}\label{eq:D-bounds}
+\begin{aligned}
+\|\mathcal{D}(K)\|_* &\;\le\; 10^{30} u && (b \le 20,\ u \le 1), \\
+\|\mathcal{D}(K + J) - \mathcal{D}(K)\|_* &\;\le\; 10^{30}(h + u + v)(\|J\|_1 + v) && (b + \|J\|_1 \le 20,\ u + v \le 1).
+\end{aligned}
+\end{equation}
+Indeed, the linear cross differences are $T_{K+J} * D_J + a J * D_K$ and their reflections: in total variation use $\|D_J\|_\TV \le M h \|J\|_1$ and $\|D_K\|_\TV \le M u$, while in exterior supremum use $\|E D_J\|_\infty \le M h v$ on the unfiltered $\dd$-term and kernel supremum times total variation on the remaining convolutions. Expanding $V_{K+J} - V_K = V(K, J) + V(J, K) + V(J, J)$ via~\eqref{eq:V-bilinear} completes~\eqref{eq:D-bounds}.
+
+\subsection{Starting filter}\label{sec:start-filter}
+
+Set $K_0 = a^{-1} E(F_N(B) - \dd)$, and write $F_0^\circ = F_N(B)$ and $G_0^\circ = G_N(B)$. Because $p_1 = 0$, every term in $F_N(B) - \dd$ has convolution degree at least $2$, so~\eqref{eq:geom} and $|F|_{1/a} \le 8$ give
+\begin{equation}\label{eq:K0-norms}
+\|K_0\|_1 \le 10, \qquad \|K_0\|_\infty \le 10 h, \qquad \|K_0\|_2 \le 10 L, \qquad \|T_{K_0} - F_0^\circ\|_\TV \le 8 h.
+\end{equation}
+Here $T_{K_0} - F_0^\circ = -B(F_N(B) - \dd)$ is supported on the core $B$, has density bounded by $8$, and has $L^1$ norm at most $8 h$ by~\eqref{eq:geom}. We claim that
+\begin{equation}\label{eq:init-res}
+\|g(K_0)\|_* \;\le\; 10^{34} h.
+\end{equation}
+To check the exterior supremum (keeping the order-$1$ core discrepancy out of the exterior): in $T_{K_0}^{*2} * R_X$, the $\dd$-term on the exterior costs $\|E R_X\|_\infty \le h^2$, and all other terms use $\|R_X\|_1 \le 2h$ and $\|K_0\|_\infty \le 10 h$. In $(T_{K_0} - F_0^\circ) * (T_{K_0} + F_0^\circ) * a P(B)$, the pure $\dd$-multiple of $T_{K_0} - F_0^\circ$ is supported on $B$ and vanishes on $E$; the remaining multiplier has density bounded by $100$ (since every positive power of $B$ is bounded by $1$ and the nonconstant part of $T_{K_0}$ has supremum at most $10 h$ and $L^1$ norm at most $10$), so this difference costs at most $800 h$. The polynomial residual in~\eqref{eq:trunc} has zero constant term and costs at most $L^{30}$ in both norms, while the target $a(\dd - a B)$ vanishes on $E$. Total variation follows from the same product bounds, and~\eqref{eq:D-bounds} adds at most $10^{31} h$, proving~\eqref{eq:init-res}.
+
+\subsection{Finite iterative correction}\label{sec:iter}
+
+Given $g = g(K)$ with $s = \|g\|_*$, define the linear update
+\begin{equation}\label{eq:iter-step}
+J \;=\; -\frac{1}{2 a^2} E(G_0^\circ * g), \qquad K \longleftarrow K + J.
+\end{equation}
+Every residual and correction is even and compactly supported (in $\R^d$, inductively from finite kernel support and independence beyond twice the input radius), so the recursion produces deterministic densities at every step. Put $Z = B(G_0^\circ * g)$ (pointwise multiplication by $B$). Then
+\begin{equation}\label{eq:J-bounds}
+\|Z\|_1 \;\le\; \frac{4 h s}{\sqrt{\delta}}, \qquad
+\|J\|_1 \;\le\; \frac{5 s}{\sqrt{\delta}}, \qquad
+\|J\|_\infty,\ \|J\|_2 \;\le\; 100 s.
+\end{equation}
+Indeed, in $Z = B(G_0^\circ * g)$ the $\dd$-term vanishes because $g$ is supported on $E$, and each $B^{*j} * g$ ($j \ge 1$) integrated in absolute value over $B$ costs at most $h s$ because $B^{*(j+1)} \le h$ on $E$ by~\eqref{eq:geom}; multiplying by $|G|_1 \le 4/\sqrt{\delta}$ gives the first bound. For $\|J\|_\infty$, the first three Taylor coefficients of $G$ each have modulus at most $8$, while powers $j \ge 3$ satisfy $\|B^{*j} * g\|_\infty \le h s$ by~\eqref{eq:geom}, contributing at most $4 h s / \sqrt{\delta} \le s$. For $\|J\|_2$, note $\|g\|_2 \le s$, $\|B * g\|_2 \le s$, and $\|B^{*j} * g\|_2 \le L s$ for $j \ge 2$ by~\eqref{eq:geom} together with $4 L/\sqrt{\delta} \le 1$.
+
+Set $b_* = \|T_K - F_0^\circ\|_\TV$, and observe that at the starting kernel $K = K_0$ the base case holds explicitly by~\eqref{eq:K0-norms}:
+\[
+b_* \;=\; \|T_{K_0} - F_0^\circ\|_\TV \;\le\; 8 h \;\le\; 10^{37} h / \sqrt{\delta}.
+\]
+Suppose inductively that
+\[
+b_* \le 10^{37} h / \sqrt{\delta}, \qquad \|K\|_1 + \|J\|_1 \le 20, \qquad u + v \le 10^{38} h, \qquad s \le 10^{34} h.
+\]
+The change in the principal term $T_K^{*2} * C_X$ of~\eqref{eq:CW} is
+\[
+2 a^2 P(B) * F_0^\circ * J \;+\; 2 a^2 P(B) * (T_K - F_0^\circ) * J \;+\; 2 a T_K * R_X * J \;+\; a^2 C_X * J * J.
+\]
+Writing $2 a^2 J = -(G_0^\circ * g - Z)$, the first term cancels $g$ on $E$ up to $L^{30} s + 100 \|Z\|_1$ in $\|\cdot\|_*$:~\eqref{eq:trunc} bounds the inverse residual $|P F_N G_N - 1|_1 \le L^{30}$, while the $\dd$-part of $P(B) * F_0^\circ$ times $Z$ vanishes on $E$ and the remaining nonconstant coefficients have absolute sum at most $24$. By~\eqref{eq:CX} and~\eqref{eq:J-bounds}, the other three terms cost at most $10^5(b_* + h + s/\sqrt{\delta}) s/\sqrt{\delta}$ in $\|\cdot\|_*$. Adding the Lipschitz bound~\eqref{eq:D-bounds} gives
+\begin{equation}\label{eq:contract}
+\|g(K + J)\|_* \;\le\; \left(L^{30} + \frac{10^{44} h}{\delta} + \frac{10^{72} h}{\sqrt{\delta}}\right) s \;\le\; \frac{s}{2}.
+\end{equation}
+The induction closes cleanly: starting from~\eqref{eq:init-res}, the sum of $s$ over all steps (including the current step) is at most $2 \cdot 10^{34} h$, so the cumulative change in $K$ is at most $10^{35} h / \sqrt{\delta}$ in $L^1$ (keeping $b_* \le 8 h + 10^{35} h/\sqrt{\delta} \le 10^{37} h / \sqrt{\delta}$) and at most $2 \cdot 10^{36} h$ in both $L^\infty$ and $L^2$. Fixing $K$ after $k_* = \lceil 30 r \rceil$ steps and noting $2^{-30 r} 10^{34} h \le L^{12}$ (as $30 \log 2 > 20.7$), we obtain:
+\begin{equation}\label{eq:final-K}
+\|K\|_1 \le 20, \qquad \|K\|_\infty \le 10^{38} h, \qquad \|K\|_2 \le 10^{38} L, \qquad \|E C_W\|_* \le L^{12}.
+\end{equation}
+Without iterative correction, the order-$h$ initial error~\eqref{eq:init-res} would have to fit a matching budget of order $(1 - q)^2 = \delta^2$;~\eqref{eq:final-K} removes that bottleneck.
+
+\section{Volume-Free Clipping}\label{sec:clipping}
+
+We next replace the signed weight $1 + H$ by its clipped version $1 + [H]_{[-\delta, \delta]}$. Two distinct bounds are required: first, a sharp pointwise tail bound on $|H(x)|$; second, a direct integration of the clipping covariance error over the location of one added attempt, avoiding any factor proportional to the volume of the dependence neighborhood (which grows with $N$ and $k_*$).
+
+\subsection{A time-ordered martingale for ghost scores}\label{sec:martingale}
+
+For a bounded compactly supported real function $k$, put $Z_k = \int k \, d\xi$, and let $U_s(y)$ be the indicator that $(y + B) \times [0, s)$ contains no attempt of $\Pi$. Exposing $\Pi$ up to time $s$, a site $y$ vacant at time $s$ survives to become a ghost at time $v \in (s, t)$ at rate $e^{-(v-s)}$, so the conditional expected future ghost score immediately before an arrival is
+\[
+(1 - e^{-(t - s)}) \int k(y) U_s(y) \, d\lambda(y).
+\]
+Adding the score already earned before $s$ and subtracting $\E\int k \, dX$ yields a martingale running from $0$ to $Z_k$. Its jump at an arrival $(z, s)$ is
+\[
+J_s(z) \;=\; k(z) U_s(z) - (1 - e^{-(t - s)}) \int B(z - y) k(y) U_s(y) \, d\lambda(y),
+\]
+and between jumps its time derivative equals $-e^{-(t-s)}\int k U_s \, d\lambda = -\int J_s \, d\lambda$ (since $\int B \, d\lambda = 1$). Thus $Z_k = \int J \, d(\Pi - \mu)$, with predictable jump bound and quadratic variation satisfying
+\begin{equation}\label{eq:qv}
+\begin{aligned}
+|J_s| &\;\le\; b_k := 2\|k\|_\infty, \qquad T(y) := \int_0^t U_s(y) \, ds \;\le\; t, \\
+V_k &:= \int J_s(z)^2 \, d\mu(z, s) \;\le\; 4 \int k(y)^2 T(y) \, d\lambda(y),
+\end{aligned}
+\end{equation}
+using Jensen's inequality for convolution with $B$ and $U_s^2 = U_s$.
+
+For every $x, v > 0$, the Freedman-type Poisson martingale inequality (cf.\ Freedman~\cite{Freedman1975}) gives
+\begin{equation}\label{eq:freedman}
+\Prob\bigl(|Z_k| \ge x,\ V_k \le v\bigr) \;\le\; 2 \exp\!\left[-\min\!\left(\frac{x^2}{4v},\ \frac{x}{4 b_k}\right)\right].
+\end{equation}
+For completeness: for $0 \le \theta b_k \le 1$, $\exp\bigl(\theta \int J \, d\Pi - \int (e^{\theta J} - 1)\,d\mu\bigr)$ has mean $1$ (checked interval by interval for stepwise time-predictable approximations and passed to the limit via domination on the finite relevant window). Applying $e^z - 1 - z \le z^2$ for $|z| \le 1$, taking $\theta = \min(x/(2v), 1/(2 b_k))$, and repeating for $-k$ proves~\eqref{eq:freedman}.
+
+In the sharper branch $h \le L/r^2$ of~\eqref{eq:delta-def}, we remove the deterministic factor $t$ in~\eqref{eq:qv}. Set $A_2 = 10^{38} L$, $A_\infty = 10^{38} h$, $k(y) = K(x - y)$ for a fixed $x$, and $j = \lceil 300 r \rceil$. We claim
+\begin{equation}\label{eq:vacancy-mom}
+\E\!\left(\int k^2 T \, d\lambda\right)^j \;\le\; \bigl(2 A_2^2 + j t A_\infty^2\bigr)^j.
+\end{equation}
+To prove~\eqref{eq:vacancy-mom}, expand the $j$-th power over $j$ spatial locations $(y_1, \dots, y_j)$ and times $(s_1, \dots, s_j) \in [0, t)^j$. Scan the locations in label order $1, \dots, j$, \emph{deciding acceptance by the spatial locations alone, before any time integration}: accept label $i$ if $y_i$ lies outside $\bigcup_{\ell < i, \text{ accepted}} (y_\ell + B)$, and discard it otherwise. For the accepted labels, subtracting pairwise intersections bounds the space-time union volume from below by $\sum_{\text{acc}} s_i - h \sum_{\ell < i, \text{ acc}} \min(s_\ell, s_i) \ge (1 - j h) \sum_{\text{acc}} s_i \ge \frac{1}{2}\sum_{\text{acc}} s_i$. Because the acceptance pattern depends only on locations, the time integrals factor completely: dropping vacancy constraints on discarded labels costs at most $\int_0^t e^{-s/2}\,ds \le 2$ per accepted label and $t$ per discarded label. For each fixed acceptance pattern, integrating the spatial locations in reverse order $y_j, \dots, y_1$ costs at most $\int k^2 d\lambda \le A_2^2$ per accepted label and at most $j A_\infty^2$ per discarded label (which lies in the union of at most $j$ unit neighborhoods of earlier labels). Summing over all $2^j$ patterns gives~\eqref{eq:vacancy-mom}.
+
+When $h \le L/r^2$, we have $j t A_\infty^2 \le A_2^2$, so Markov's inequality and~\eqref{eq:qv} give $\Prob(V_k > 40 A_2^2) \le (3/10)^j$. When $h > L/r^2$, we simply use the deterministic bound $V_k \le 4 r A_2^2$. Substituting $x = \delta/2$ and $b_k \le 2 A_\infty$ into~\eqref{eq:freedman} in both branches yields
+\begin{equation}\label{eq:H-tail}
+\sup_x \Prob\bigl(|H(x)| > \delta/2\bigr) \;\le\; L^{250}.
+\end{equation}
+(In branch $1$, $x^2/(4v) \ge 10^{124} r / 640$ and $x/(4 b_k) \ge 10^{62} r^{5/2}/16$; in branch $2$, the corresponding exponents are $10^{124} r / 64$ and $10^{62} r / 16$.)
+
+\subsection{Fixed attempt insertions}\label{sec:insertions}
+
+Inserting at most $10$ fixed attempts at arbitrary space-time coordinates can only delete old ghosts inside the union of those $10$ neighborhoods (with no cascade, since even blocked attempts block later ones) and create at most $10$ new ghosts. Because $K(0) = 0$, an inserted root contributes nothing to its own score. Thus the change in $H(x)$ (keeping the original centering) is bounded in absolute value by $A_\infty(10 + P_0)$, where $P_0$ is a Poisson count of mean at most $10 r$. By Chernoff's bound at $\theta = 1$, $\Prob(P_0 > 1000 r) \le \exp(10 r(e - 1) - 1000 r)$. Both branches of~\eqref{eq:delta-def} satisfy $(10 + 1000 r) A_\infty \le \delta/2$. Hence uniformly under up to $10$ fixed insertions,
+\begin{equation}\label{eq:insertions}
+\Prob\bigl(|H(x)| > \delta\bigr) \;\le\; L^{200}, \qquad \E(1 + |H(x)|)^4 \;\le\; 10^{10}.
+\end{equation}
+For the fourth-moment bound, dominate $|H(x)| \le 20 + 10 A_\infty + \int |K(x - y)| X(dy)$ using the original ghosts, expand the fourth power over partitions of repeated indices, and apply the factorial bounds $i!$ from Section~\ref{sec:ghost} together with $\int |K|^i \le 20$ ($i \ge 1$). This also establishes the integrability required below.
+
+\subsection{Poisson covariance interpolation for random measures}\label{sec:cov-interp}
+
+Write $D_z F = F(\Pi + \delta_z) - F(\Pi)$ for the add-one difference at a space-time point $z$. Couple two copies $\Pi_1, \Pi_2$ of $\Pi$ by sharing a common Poisson component of intensity $\tau \mu$ and adding independent remainders of intensity $(1 - \tau)\mu$. For local square-integrable functionals of polynomial growth on bounded windows, the Poisson covariance interpolation identity (see Last and Penrose~\cite[Theorem~20.3, (20.17)]{LastPenrose2017}) states
+\begin{equation}\label{eq:cov-interp}
+\Cov(F, G) \;=\; \int_0^1 \int \E\bigl[D_z F(\Pi_1)\, D_z G(\Pi_2)\bigr]\,d\mu(z)\,d\tau.
+\end{equation}
+Directly: differentiating $\E[F(\Pi_1)G(\Pi_2)]$ with respect to $\tau$ inserts one point and subtracts the unmodified value in each of the three Poisson components, combining into $\int \E[D_z F(\Pi_1) D_z G(\Pi_2)]\,d\mu(z)$; integrating from $\tau = 0$ (independent) to $\tau = 1$ (identical) gives~\eqref{eq:cov-interp}.
+
+For translation-covariant local random measures $\mathcal{A}, \mathcal{B}$,~\eqref{eq:cov-interp} implies the volume-free reduced total-variation bound
+\begin{equation}\label{eq:cov-tv}
+\|\Cov(\mathcal{A}, \mathcal{B})\|_\TV \;\le\; \int_0^t \bigl(\E\|D_{(0, s)} \mathcal{A}\|_\TV^2\bigr)^{1/2} \bigl(\E\|D_{(0, s)} \mathcal{B}\|_\TV^2\bigr)^{1/2}\,ds.
+\end{equation}
+Indeed, dominate the covariance measure on $A \times \Omega$ (for a bounded first-coordinate window $A$) by the integral of the tensor product of total variations in~\eqref{eq:cov-interp}, translate the added spatial point $w$ to $0$ using translation covariance, integrate the translated indicator $\one_A(x + w)$ over $w$ to obtain $\lambda(A)$, divide by $\lambda(A)$, and apply Cauchy--Schwarz. Exhausting the second coordinate is justified by positivity. Crucially, the support radius never enters~\eqref{eq:cov-tv}.
+
+\subsection{The add-one cost and first thinning}\label{sec:add-one}
+
+Put $H_b = [H]_{[-\delta, \delta]}$, $W_b = (1 + H_b)X$, and $\mathcal{R} = W - W_b$. For a fixed insertion $(z, s)$, denote the modified process and score by $X', H'$, and let $P_z = \delta_z + \Pi_{\mathrm{sp}}$, where $\Pi_{\mathrm{sp}}$ counts all original spatial attempts. Changed ghosts are dominated by $B(z - \cdot) P_z$, and
+\[
+V(x) \;:=\; \int |K(x - y)| B(z - y)\,P_z(dy) \;\ge\; |H'(x) - H(x)|.
+\]
+Let $A(x)$ be the event that either $|H(x)| > \delta$ or $|H'(x)| > \delta$ (when expanding squared expectations below via the Mecke--Slivnyak formula, $A(x)$ refers to the configuration carrying \emph{all} further inserted attempts, at most four beyond $(z, s)$, and $x$ may itself be one of the inserted roots). Because $v \mapsto v - [v]_{[-\delta, \delta]}$ is $1$-Lipschitz and vanishes on $[-\delta, \delta]$, separating changed points from common points gives
+\begin{equation}\label{eq:add-one}
+\begin{aligned}
+\|D_{(z,s)} W_b\|_\TV &\;\le\; \int \bigl(2 B(z - x) + V(x)\bigr)\,P_z(dx), \\
+\|D_{(z,s)} \mathcal{R}\|_\TV &\;\le\; \int \one_{A(x)} \bigl[B(z - x)(|H(x)| + |H'(x)|) + V(x)\bigr]\,P_z(dx).
+\end{aligned}
+\end{equation}
+Expand the squares of both right-hand sides in~\eqref{eq:add-one}, yielding sums over at most four spatial variables drawn from $P_z$. For each variable select either the fixed atom $z$ or a Poisson attempt, partition the attempt slots by equality, and apply the insertion formula (inserting at most four additional attempts besides $(z, s)$, well within the $10$ insertions permitted by~\eqref{eq:insertions}). Every resulting spatial weight is a product of $B$ and $|K|$ on a connected graph rooted at $z$ (every path has the form $z, x$ or $z, y, x$, and vertex identification preserves connectivity). Since all factors are at most $1$, integrating along a spanning tree costs at most $20^4$, and the inserted time integrals cost at most $r^4$. In the second square, retain one indicator $\one_{A(x)}$ and apply~\eqref{eq:insertions} with Cauchy--Schwarz (note that even when $x$ is an inserted root, $K(0) = 0$ ensures~\eqref{eq:insertions} applies uniformly): with up to two score factors, the conditional expectation is at most $10^6 L^{100}$. Counting at most $16$ expanded terms, $2^4$ atom choices, and $15$ partitions gives, uniformly in $(z, s)$,
+\begin{equation}\label{eq:add-one-sq}
+\E\|D_{(z,s)} W_b\|_\TV^2 \;\le\; 10^{18} r^4, \qquad
+\E\|D_{(z,s)} \mathcal{R}\|_\TV^2 \;\le\; 10^{18} r^4 L^{100}.
+\end{equation}
+Applying~\eqref{eq:cov-tv} to both cross covariances and the remainder covariance yields
+\begin{equation}\label{eq:clip-tv}
+\|C_W - C_{W_b}\|_\TV \;\le\; 3 \cdot 10^{18} r^5 L^{50}.
+\end{equation}
+For the exterior supremum, insert two exterior roots in the factorial density formula: the product weight changes only if a score exceeds $\delta$, and on that event the change is at most $2(1 + |H(x)| + |H(y)|)^2$. By~\eqref{eq:insertions}, the two-root density changes by at most $10^7 r^2 L^{100}$ and the one-root intensity by at most $10^6 r L^{100}$. Since both intensities have modulus at most $2$, the exterior covariance supremum changes by at most $10^8 r^2 L^{100}$.
+
+Finally, conditional on $X$, retain each ghost $x \in X$ independently with probability $p(1 + H_b(x)) \in [(1 - \delta)^2, 1 - \delta^2]$. Call the resulting thinned process $Y$, with intensity $y$, exterior pair density $f$, and triple density $f_Y^{(3)}$. Its exterior covariance rescales that of $W_b$ by $p^2$. Combining~\eqref{eq:final-K},~\eqref{eq:clip-tv},~\eqref{eq:marked-density}, and the deterministic probability lower bound yields
+\begin{equation}\label{eq:Y-bounds}
+y \ge (1 - \delta)^3, \qquad \|E(f - y^2)\|_* \le L^{10}, \qquad f \ge (1 - \delta)^6 \text{ on } E, \qquad f_Y^{(3)} \le 6.
+\end{equation}
+
+\section{Exact Repair by Sparse Isolated-Edge Matching}\label{sec:matching}
+
+We now remove the residual exterior pair error identically (handling both positive and negative signs simultaneously) via a sparse random matching with correlated pair survival coins.
+
+\begin{lemma}[Isolated-Edge Matching Repair]\label{lem:matching}
+Let $Y$ be a stationary hard-core process with intensity $y$, exterior pair density $f \ge l > 0$, and triple density at most $T$. Assume either that $E(f - y^2)$ has bounded support or that the ambient group is compact. Given $0 < q < 1$, put $\sigma = \min(q, 1 - q)^2$ and define on the exterior
+\[
+\Delta \;=\; q^2(y^2/f - 1), \qquad w \;=\; \frac{2|\Delta|}{\sigma},
+\]
+extending by $0$ on $B$. If
+\begin{equation}\label{eq:matching-hyp}
+\|w\|_\infty \;\le\; 1, \qquad \frac{2 T \|w\|_1}{l} \;\le\; \frac{1}{2},
+\end{equation}
+then there exists a stationary thinning of $Y$ with intensity $q y$ and exterior pair density identically equal to $(q y)^2$.
+\end{lemma}
+
+\begin{proof}
+Work with even measurable versions of $f, \Delta, w$. Conditional on $Y$, propose each unordered pair $\{x, y'\} \subset Y$ independently with probability $w(y' - x)$, and retain only those proposed edges incident to no other proposed edge (an isolated-edge matching). Let $M_0(z)$ denote the resulting ordered matched-pair density, which exists by domination by the pair measure. Losing a proposed edge $\{x, y'\}$ requires a third point $z' \in Y$ proposing to either $x$ or $y'$; integrating the third point against the triple density bound $T$ gives
+\begin{equation}\label{eq:M0-bound}
+f w \;\ge\; M_0 \;\ge\; w(f - 2 T \|w\|_1) \;\ge\; \frac{1}{2} f w.
+\end{equation}
+Note that $M_0$ is determined before any survival coins are drawn.
+
+Partition $Y$ into singleton blocks and matched pairs. Keep each singleton independently with probability $q$. On a matched pair at displacement $z$, set $u(z) = f(z)\Delta(z)/M_0(z)$ when $M_0(z) > 0$ (and $0$ otherwise), and sample the joint survival outcome with probabilities
+\[
+(P_{11}, P_{10}, P_{01}, P_{00}) \;=\; \bigl(q^2 + u,\; q(1 - q) - u,\; q(1 - q) - u,\; (1 - q)^2 + u\bigr).
+\]
+By~\eqref{eq:M0-bound}, $|u| \le 2|\Delta|/w = \sigma$, so all four probabilities lie in $[0, 1]$, and $M_0(z) = 0$ implies $f(z)\Delta(z) = 0$. Every point has conditional marginal survival probability $q$. Using independent (or merely pairwise independent) block outcomes conditional on the matching, any two points in distinct blocks survive jointly with conditional probability $q^2$. The resulting exterior ordered pair density is therefore
+\begin{equation}\label{eq:exact-repair}
+q^2 f + M_0 u \;=\; q^2 f + f \Delta \;=\; (q y)^2,
+\end{equation}
+with null sets of exceptional displacements avoided almost surely by absolute continuity of the pair measure.
+
+For an explicit translation-covariant construction that preserves finite dependence range in $\R^d$, attach to each attempt independent continuous priorities, an infinite sequence of i.i.d.\ uniform proposal variables, and a fresh block uniform. List each point's neighbors within the bounded proposal radius (all neighbors on a compact group) in increasing priority order; for an edge, use the lower-priority endpoint's proposal uniform indexed by the higher-priority endpoint's rank on its list, and sample each block using its lower-priority member's block uniform. All neighbor lists are finite almost surely, and the operation depends only on a bounded enlargement of a local window.
+\end{proof}
+
+Applying Lemma~\ref{lem:matching} to~\eqref{eq:Y-bounds} with $l = 1/2$, $T = 12$, and $q = 1 - \delta$ (even an error bound $L^8$ suffices) gives
+\[
+\max(\|w\|_1, \|w\|_\infty) \;\le\; \frac{4 L^8}{\delta^2} \;\le\; 4 L^6,
+\]
+satisfying~\eqref{eq:matching-hyp} with ample slack. The resulting stationary hard-core process has normalized intensity at least $(1 - \delta)^4 \ge 1 - 4\delta$ and exact exterior pair density equal to the square of its intensity; independent further thinning attains every smaller positive intensity. On a finite abelian group, this proves the unconditioned variable-size assertion of Theorem~\ref{thm:group}; in $\R^d$, it produces the finite-range process directly at the given dimension.
+
+\section{Fixed Size on Compact Groups and Proof of Corollary~\ref{cor:hamming}}\label{sec:fixed-size}
+
+To upgrade the unconditioned random clique on a finite abelian group $\Gamma$ (or compact torus) to a fractional $K_n$-decomposition of \emph{exact} clique size $n$, we condition on a high-probability size lower bound, enforce a deterministic deletion bound during matching via pairwise-independent block flags, and apply a quadratic size tilt with uniform subsampling. A naive Chebyshev bound on $|Y|$ would leave a tail probability of order $1/U$, which after multiplying by $U$ need not vanish in $L^1$; we avoid this by splitting into two ranges of $U$.
+
+\subsection{Conditioning with uniform insertion estimates}\label{sec:cond}
+
+Apply Section~\ref{sec:martingale} with constant test function $k \equiv 1$ on the whole compact group, so $Z_1 = |X| - a U$. The vacancy-moment proof~\eqref{eq:vacancy-mom} holds with $A_2^2 = U$ and $A_\infty = 1$; since $U \ge L^{-2}$ and $j t \le U$, it gives $\Prob(V_1 > 40 U) \le (3/10)^j$. With $x = \delta U / 2$ and $b_k = 2$,~\eqref{eq:freedman} bounds the lower tail by $L^{250}$ (including the exceptional bracket event) because $\delta^2 U \ge 10^{200} r$. Inserting one or two fixed attempts deletes at most a Poisson count of mean $2 t$ from the old ghosts, and $1000 r \le \delta U/2$, so uniformly under $0$, $1$, or $2$ insertions,
+\[
+\Prob\bigl(|X'| < (1 - 2\delta)U\bigr) \;\le\; L^{200}.
+\]
+Conditional on $X'$, the independent first-thinning retention probabilities are at least $(1 - \delta)^2$, so on the good event their sum is $m_0 \ge (1 - 4\delta)U$. For independent Bernoulli random variables of total mean $m_0$ and any $b < m_0$, the Chernoff bound at $\theta = (m_0 - b)/m_0$ (using $e^{-\theta} \le 1 - \theta + \theta^2/2$) gives lower tail at most $\exp[-(m_0 - b)^2/(2 m_0)]$. Consequently, the event
+\[
+\mathcal{A} \;=\; \bigl\{|Y| \ge (1 - 5\delta)U\bigr\}
+\]
+fails with probability at most $L^{150}$ under $0$, $1$, or $2$ fixed attempt insertions with fresh thinning marks.
+
+When we condition on $\mathcal{A}$, the one- and two-root insertion formulas bound the discarded intensity and pair densities by $t^i \Prob(\mathcal{A}^c \mid i\text{ insertions})$ ($i = 1, 2$), so renormalizing by $\Prob(\mathcal{A})$ changes each density pointwise by at most $10 r^2 L^{150}$. To control the $L^1$ norm (which multiplies a pointwise bound by $U$, potentially much larger than $L^{-2}$), keep $j = \lceil 300 r \rceil$ fixed and split into two ranges:
+\begin{itemize}[nosep]
+\item \emph{Case $U \le L^{-10}$:} The estimate above gives $U L^{150} \le L^{140}$ directly.
+\item \emph{Case $U > L^{-10}$:} Use the deterministic bracket $V_1 \le 4 t U$. By~\eqref{eq:freedman}, the lower tail of $Z_1$ at $\delta U / 2$ is at most $2 \exp(-\delta^2 U / (64 r))$; the insertion loss tail is at most $\exp(2 r(e - 1) - \delta U / 2)$; and the Bernoulli thinning tail is at most $\exp(-\delta^2 U / 2)$. Since $\delta^2/r \ge L^2$ and $\delta U \ge 10^{100}\sqrt{r}/L \gg r$, the sum of the three tails is at most $4 \exp(-L^2 U / 64)$. Because $v \mapsto v e^{-L^2 v / 64}$ decreases for $v \ge 64 L^{-2}$ (well below $L^{-10}$), multiplying by $U$ yields at most $L^{140}$.
+\end{itemize}
+Thus conditioning on $\mathcal{A}$ perturbs the exterior covariance by at most $100 r^2 L^{140}$ in both $L^1$ and $L^\infty$. The conditioned process remains translation invariant, satisfies $f \ge 1/2$ on $E$, has exterior covariance error at most $L^8$, and has triple density at most $6 / \Prob(\mathcal{A}) \le 12$. Compactness ensures Lemma~\ref{lem:matching} applies to these conditioned densities even though conditioning removes bounded support of the pair error.
+
+\subsection{Deterministic loss bound via pairwise-independent block flags}\label{sec:flags}
+
+Conditional on a configuration of size $s_0 \ge (1 - 5\delta)U$ and its isolated-edge matching, let $m_b \in [s_0/2, s_0]$ be the number of blocks (singletons and matched pairs). Each block has deletion probability (one or both members deleted) at most $b_0 = 2(1 - q) = 2\delta$ (for a matched pair, $1 - P_{11} = 1 - q^2 - u \le 2\delta - \delta^2 + \delta^2 = 2\delta$).
+
+Put $\mu_0 = m_b b_0$ and $v_0 = m_b b_0(1 - b_0)$. Since $m_b \ge U/3$, $\delta U \ge 10^{100}\sqrt{r}/L$, and $b_0 < 1/2$, we have $v_0 \ge 1/4$, $\mu_0 \ge 10$, and both $\mu_0$ and $m_b - \mu_0$ exceed $\sqrt{v_0} + 1$. Mix two integer two-point distributions of mean $\mu_0$: one supported on $\{\lfloor \mu_0 \rfloor, \lceil \mu_0 \rceil\}$ (a point mass if $\mu_0 \in \Z$), whose variance is at most $1/4 \le v_0$, and one supported on $\{\lfloor \mu_0 - \sqrt{v_0} \rfloor, \lceil \mu_0 + \sqrt{v_0} \rceil\}$, whose variance is $(\mu_0 - \lfloor \mu_0 - \sqrt{v_0} \rfloor)(\lceil \mu_0 + \sqrt{v_0} \rceil - \mu_0) \ge v_0$. A convex combination yields an integer count $K_b$ supported in $[0, \mu_0 + \sqrt{v_0} + 1]$ with exact mean $\mu_0$ and exact variance $v_0$.
+
+Select a uniformly random $K_b$-subset of the $m_b$ blocks as \emph{flagged}. The indicator flags have marginal $b_0$ and are pairwise independent because
+\[
+\E[K_b(K_b - 1)] \;=\; v_0 + \mu_0^2 - \mu_0 \;=\; m_b(m_b - 1) b_0^2.
+\]
+Retain all points in unflagged blocks; inside each flagged block, divide the prescribed probabilities of outcomes with at least one deletion by $b_0$, allocate the remaining probability mass to full retention, and sample independently across flagged blocks. The marginal law of every block and the independence of any two blocks are unchanged, so~\eqref{eq:exact-repair} remains exact. Moreover, the surviving size $S$ satisfies deterministically
+\[
+S \;\ge\; s_0 - 2(\mu_0 + \sqrt{v_0} + 1) \;\ge\; (1 - 4\delta)s_0 - 2\sqrt{2\delta s_0} - 2 \;\ge\; (1 - 5\delta)s_0 \;\ge\; (1 - 10\delta)U,
+\]
+using $\delta s_0 \ge 100$. This leaves ample room for~\eqref{eq:n-range}.
+
+\subsection{Quadratic size tilt and uniform subsampling}\label{sec:tilt}
+
+Tilt the law of the repaired random clique by the positive weight $S(S - 1) / \E[S(S - 1)]$, and then sample a uniformly random $n$-subset of the surviving points (which is always possible since $S \ge (1 - 10\delta)U \ge n$ surely). Each ordered pair present before sampling survives with conditional probability $n(n - 1)/(S(S - 1))$, cancelling the tilt factor identically. Thus the resulting random $n$-clique has constant ordered pair density on $E$, necessarily equal to $n(n - 1)/(U(U - 1))$ with respect to $\lambda^2$. On a finite abelian group $\Gamma$, every allowed unordered edge receives the exact same positive inclusion probability $n(n - 1)/(|\Gamma|(|\Gamma| - D))$; dividing the clique probabilities by this constant yields an exact fractional $K_n$-decomposition of $\Cay(\Gamma, \Gamma \setminus B)$, completing the proof of Theorem~\ref{thm:group}.
+
+\subsection{Proofs of Corollary~\ref{cor:hamming} and Proposition~\ref{prop:sharpness}}\label{sec:cor-prop-proofs}
+
+\begin{proof}[Proof of Corollary~\ref{cor:hamming}]
+Let $R = \lfloor \rho m \rfloor$ and $D = |B_m(R)| = \sum_{j=0}^R \binom{m}{j}$. For $m \ge \lceil 2/\rho \rceil$, set $\theta = R/m \in [\rho/2, \rho] \subset (0, 1/2)$, $p = \theta/(1 - \theta) \in (0, 1)$, and $\alpha = 2\sqrt{\theta(1 - \theta)} = 2\sqrt{p}/(1 + p) \le \alpha_\rho < 1$.
+
+First, the binomial weights $q_k = \binom{m}{k}\theta^k(1 - \theta)^{m - k}$ ($0 \le k \le m$) satisfy $q_k / q_{k-1} = \frac{m - k + 1}{k}\cdot\frac{R}{m - R}$, which exceeds $1$ for $1 \le k \le R$ and is below $1$ for $R + 1 \le k \le m$. Hence $q_R = \max_k q_k \ge (m + 1)^{-1}$, giving
+\[
+D \;\ge\; \binom{m}{R} \;\ge\; \frac{1}{m + 1}(1 + p)^m p^{-R}.
+\]
+Second, fix any $x \in \F_2^m$ of Hamming weight $w$. Every $y \in B_m(R) \cap (B_m(R) + x)$ satisfies $|y| + |y + x| \le 2 R$. Since $p \in (0, 1)$ and $|y| + |y + x| = \sum_{i : x_i = 0} 2 y_i + \sum_{i : x_i = 1} 1$, summing over all $y \in \F_2^m$ factors coordinatewise as
+\[
+p^R\,|B_m(R) \cap (B_m(R) + x)| \;\le\; \sum_{y \in \F_2^m} p^{(|y| + |y + x|)/2} \;=\; (1 + p)^{m - w}(2\sqrt{p})^w \;=\; (1 + p)^m \alpha^w.
+\]
+Dividing by $p^R D \ge (m + 1)^{-1}(1 + p)^m$ yields $I(w) \le (m + 1)\alpha^w$ for every $0 \le w \le m$.
+
+Consequently, since $R + 1 > \rho m$ and $\alpha \le \alpha_\rho < 1$,
+\[
+\eta_{\ext} \;=\; \max_{w \ge R + 1} I(w) \;\le\; (m + 1)\alpha^{R + 1} \;\le\; (m + 1)\alpha_\rho^{\rho m}.
+\]
+For the core average, using $p^{w - R} \ge 1$ for $0 \le w \le R$ and $(1 + \alpha p)/(1 + p) = 1 - \theta(1 - \alpha)$,
+\begin{align*}
+\eta_{\core} &\;=\; \frac{1}{D}\sum_{w=0}^R \binom{m}{w} I(w)
+\;\le\; \frac{m + 1}{D}\sum_{w=0}^R \binom{m}{w}\alpha^w p^{w - R} \\
+&\;\le\; \frac{m + 1}{D} p^{-R}(1 + \alpha p)^m
+\;\le\; (m + 1)^2\bigl(1 - \theta(1 - \alpha)\bigr)^m.
+\end{align*}
+By strict weighted AM--GM, $\alpha_\rho^\rho < (1 - \rho) + \rho\alpha_\rho = 1 - \rho(1 - \alpha_\rho)$. As $m \to \infty$, $\theta \to \rho$ and $\alpha \to \alpha_\rho$, so $h = \eta_{\ext} + \eta_{\core} \le e^{-(\gamma_0(\rho) - o(1))m}$. Since $L \le 2\sqrt{h}$ and $20\delta \le 10^{102}\sqrt{h}\log(1/h)$, Theorem~\ref{thm:group} applies for all sufficiently large $m$ with $20\delta \le e^{-\gamma m}$. Normalize the clique weights by their sum $2^m(2^m - D)/[n(n - 1)]$, obtained by counting edges.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharpness}]
+(a) Normalize a fractional $K_n$-decomposition of $\Cay(\Gamma, \Gamma \setminus B)$ to a random $n$-clique $S$ with uniform allowed-pair inclusion probability $n(n - 1)/(|\Gamma|(|\Gamma| - D))$. For any nontrivial character $\chi \neq 1$, $\sum_{z \in \Gamma \setminus B} \chi(z) = -\sum_{z \in B}\chi(z) = -D\widehat{B}(\chi)$, so
+\[
+0 \;\le\; \E\Bigl|\sum_{x \in S} \chi(x)\Bigr|^2 \;=\; n + |\Gamma|\cdot\frac{n(n - 1)}{|\Gamma|(|\Gamma| - D)}\cdot\bigl(-D\widehat{B}(\chi)\bigr) \;=\; n - \frac{n(n - 1)}{U - 1}\widehat{B}(\chi),
+\]
+giving~\eqref{eq:spectral-upper} whenever $\widehat{B}(\chi) > 0$. If $\Cay(\Gamma, B \setminus \{0\})$ is disconnected, $B$ lies in a proper subgroup $H < \Gamma$, and any nontrivial character constant on $H$ satisfies $\widehat{B}(\chi) = 1$, forcing $n \le U$.
+
+(b) Let $Z = |S \cap (\Gamma_1 \times \{0\})|$ be the occupancy of one fiber in $\Gamma = \Gamma_1 \times \Z_J$. By translation averaging, $\E[Z] = n/J$ and $\E[Z(Z - 1)] = n(n - 1)\frac{|\Gamma_1|(|\Gamma_1| - D)}{|\Gamma|(|\Gamma| - D)}$, so exactly $\Var(Z) = (n/J)(1 - 1/J)(U - n)/(U - 1)$. Take $\Gamma_1 = \F_2^k$, include zero, and sample other sites independently with probability $p = (k + 1/2)^{-1}$ (automatically symmetric in $\F_2^k$). For each nonzero shift the sites partition into disjoint pairs. Chernoff's bound and a union bound over all $2^k - 1$ nonzero shifts give w.h.p.\ $U_1 = k + 1/2 + o(1)$ and $I(x) \sim p$ uniformly over nonzero shifts in the fiber (with $I = 0$ on other fibers), whence $h = O(p)$ and $L^2 \sim p$. For fixed $0 < x < (\sqrt{2} - 1)/2$, take $n = \lfloor J(U_1 - x) \rfloor$. Sending $J \to \infty$ and then $k \to \infty$ yields $\E[Z] = k + \frac{1}{2} - x + o(1)$ and limiting variance $x$, whereas $(Z - k)(Z - k - 1) \ge 0$ forces $\Var(Z) \ge \frac{1}{4} - x^2 + o(1)$. Because $x < \frac{1}{4} - x^2$, fractional $K_n$-decompositions fail. Letting $x$ approach $(\sqrt{2} - 1)/2$ from below diagonally completes the proof.
+\end{proof}
+
+\section{High-Dimensional Euclidean Rate, Converse, and Periodic Versions}\label{sec:euclidean}
+
+We now specialize to the closed unit ball $B \subset \R^d$ and prove Theorem~\ref{thm:euclidean}. Set $b = (16/27)^{1/4}$, and write $x \in [0, 2]$ for radial distance. Define two distinct radial profiles:
+\[
+G(x) \;=\; x\sqrt{1 - x^2/4} \qquad \text{(core overlap)}, \qquad
+g(x) \;=\; x(1 - x^2/4) \qquad \text{(energy)}.
+\]
+The intersection lens of two unit balls at separation $x$ is contained in the ball of radius $\sqrt{1 - x^2/4}$ centered at their midpoint, so $I(x) \le (1 - x^2/4)^{d/2}$ and hence $\eta_{\ext} \le (3/4)^{d/2}$. For the core average, $x^d I(x) \le G(x)^d$ on $(0, 1]$ and $x(\log G)'(x) = 1 - \frac{x^2}{4 - x^2} \ge \frac{2}{3}$ on $(0, 1]$, so radial integration and substituting $u = G(x)$ yield
+\begin{equation}\label{eq:core-fixed}
+\begin{aligned}
+\eta_{\core} &\;\le\; d \int_0^1 G(x)^d\,\frac{dx}{x} \;\le\; \frac{3}{2} G(1)^d \;=\; \frac{3}{2}(3/4)^{d/2}, \\
+h &\;=\; \eta_{\ext} + \eta_{\core} \;\le\; \frac{5}{2}(3/4)^{d/2} \;\le\; 4(3/4)^{d/2}.
+\end{aligned}
+\end{equation}
+
+Estimating the energy $\|I\|_2^2$ directly improves the exponential norm base of $\|I\|_2$ from $(3/4)^{1/4}$ (via $\|I\|_2 \le \sqrt{h}$) to $b = (16/27)^{1/4}$. Integrating cross sections gives
+\[
+I(x) \;=\; 2 \frac{V_{d-1}}{V_d}\int_{x/2}^1 (1 - s^2)^{(d-1)/2}\,ds.
+\]
+Here $1/2 \le V_{d-1}/V_d \le \sqrt{d}$ (the lower bound from comparing with the unit cylinder; the upper bound by restricting the full cross-section integral to $|s| \le 1/\sqrt{d}$, where $(1 - s^2)^{(d-1)/2} \ge 1/2$). Using $1 \le 2s/x$ on $[x/2, 1]$ gives $I(x) \le 4(1 - x^2/4)^{(d+1)/2}/(x\sqrt{d})$. Now $g(x) = x(1 - x^2/4)$ attains its maximum on $(0, 2)$ at $x_* = 2/\sqrt{3}$ with value $g(x_*) = 4/(3\sqrt{3}) = b^2$, and $(\log g)''(x) = -x^{-2} - 2(4 + x^2)/(4 - x^2)^2 \le -1/2$ on $(0, 2)$. Bounding the $[0, 1/2]$ contribution by $2^{-d}$ and integrating the Gaussian majorant $b^{2d} e^{-d(x - x_*)^2/4}$ on $[1/2, 2]$ (using $16/x^3 \le 128$ and $\int_{\R} e^{-d u^2/4}\,du = 2\sqrt{\pi/d}$) yields
+\begin{equation}\label{eq:energy}
+\|I\|_2^2 \;=\; d \int_0^2 x^{d-1} I(x)^2\,dx \;\le\; 2^{-d} + 128 \int_{1/2}^2 g(x)^d\,dx \;\le\; 10^3 d^{-1/2} b^{2d} \qquad (d \ge 10).
+\end{equation}
+
+We also record a matching lower bound to verify the branch condition $h \le L/r^2$ in~\eqref{eq:delta-def}. For $d \ge 100$ and $x \in [x_*, x_* + 1/d]$, integrating the cap over $[x/2, x/2 + 1/d]$ (where $1 - s^2 \ge \frac{2}{3}(1 - 3/d)$ and $(1 - 3/d)^{(d-1)/2} \ge 1/10$) gives $I(x) \ge (2/3)^{d/2}/(10 d)$, and the radial mass of the interval is at least $x_*^{d-1}$, whence $\|I\|_2 \ge b^d / (20 d)$.
+
+For every $d \ge 10^6$, combining~\eqref{eq:core-fixed},~\eqref{eq:energy}, and this lower bound gives
+\begin{equation}\label{eq:d-branch}
+L \;\le\; 40 d^{-1/4} b^d, \qquad 10000 \;\le\; r \;\le\; d, \qquad h \;\le\; L / r^2.
+\end{equation}
+Indeed, $\log(b / \sqrt{3/4}) > 0.013$, so $h/\|I\|_2 \le 80 d e^{-0.013 d} \le d^{-2}$ for $d \ge 10^6$, and $0.1308 < -\log b < 0.14$. Thus branch~$1$ of~\eqref{eq:delta-def} applies and gives $4\delta \le 160 \cdot 10^{100} d^{1/4} b^d \le 10^{104} d^{1/4} (16/27)^{d/4}$, proving the constructive side of~\eqref{eq:thm1} via Section~\ref{sec:matching}. The simplified bound $e^{-0.13 d}$ follows from $104 \log 10 + \frac{1}{4}\log d \le 0.0008 d$ for $d \ge 10^6$.
+
+For the converse $2^d v_d \bar\rho(d) \le 1$, let $A_R = [-R, R]^d$ be an expanding cube. Any stationary simple process of normalized intensity $c > 0$ realizing the unit-step pair correlation satisfies
+\[
+0 \;\le\; \frac{\Var X(A_R)}{c\,\lambda(A_R)} \;=\; 1 - c \int B(z) \frac{\lambda(A_R \cap (A_R - z))}{\lambda(A_R)}\,d\lambda(z) \;\xrightarrow{R \to \infty}\; 1 - c,
+\]
+proving $c \le 1$. (Moreover, $\bar\rho(d)$ is attained at each fixed $d$ by vague compactness of $1$-separated configurations, diagonal subsequence extraction, and boundedness/continuity of first and second factorial test functionals after excising the diagonal.) This completes the proof of Theorem~\ref{thm:euclidean}.
+
+\begin{remark}[Periodic Tori and Fine Cubic Grids]\label{rem:periodic}
+On a flat cubic torus $(\R/\ell\Z)^d$ of side $\ell > 4$, the unit exclusion ball and its overlap out to distance $2$ lift isometrically to $\R^d$, so $\eta_{\ext}$, $\eta_{\core}$, and $\|I\|_2$ coincide identically with the Euclidean values above. Theorem~\ref{thm:group} (with group convolution on the torus itself, even when $N > \ell$) therefore produces exact fixed-size flat-pair point processes on $(\R/\ell\Z)^d$ up to $(1 - 20\delta)U$. On sufficiently fine periodic cubic grids at fixed dimension $d \ge 10^6$, sandwiching grid-ball counts between shrunk and enlarged Euclidean balls shows that $\eta_{\ext}$, $\eta_{\core}$, and $\|I\|_2$ converge to the continuum values uniformly for sides $\ell > 5$; applying Theorem~\ref{thm:group} directly yields fractional $K_n$-decompositions of fine-grid unit-distance complements for all $2 \le n \le (1 - 40\delta)U$.
+\end{remark}
+
+\section{Uniform All-Dimension Realizability via Fractional Clique Decompositions}\label{sec:all-dim}
+
+We now prove Theorem~\ref{thm:all-dim}. For a finite weighted graph $(V, \mu, W)$ with probability weights $\mu_a > 0$ ($\sum_a \mu_a = 1$) and symmetric edge weights $W_{ab} \in [0, 1]$ satisfying $W_{aa} = 0$, let $P_r(d)$ denote the property that whenever $\sum_{b \in V} \mu_b(1 - W_{ab}) \le d$ for all $a \in V$, there exist nonnegative weights $w(Q)$ on support $r$-cliques $Q \subseteq V$ ($|Q| = r$, $W_{ab} > 0$ for all distinct $a, b \in Q$) such that $\sum_{Q \ni a, b} w(Q) = \mu_a \mu_b W_{ab}$ for all distinct $a, b \in V$.
+
+\subsection{Sharpened asymptotic clique decomposition bound}\label{sec:sharpen}
+
+In~\cite{Kurz2026Frac}, Theorem~B(3) proves unconditionally that $P_r(0.428/r)$ holds for every $r \ge 4$ and every finite simple graph (hence every finite weighted graph by Proposition~2.2 of~\cite{Kurz2026Frac}), while Theorem~B(5) proves $\liminf_{r \to \infty} r(1 - \delta_{K_r}^*) \ge c_0 = (\sqrt{352} - 16)/6 \approx 0.460277$. The following lemma closes Remark~3.5 of~\cite{Kurz2026Frac} unconditionally by invoking its coupled step-transfer theorem (Theorem~3.3 of~\cite{Kurz2026Frac}, formalized in Lean~4.37.0) with a $\theta$-matched multiplier $\lambda = \theta c$.
+
+\begin{lemma}[Asymptotic Coupled-Scheme Threshold]\label{lem:c1}
+Let $\mu = \frac{7\sqrt{7} - 10}{27}$ and $c_1 = \frac{\sqrt{1 + \mu} - 1}{\mu} \approx 0.4657703$. For every $0 < c < c_1$, there exist integers $r_0 \ge 4$ and $L \ge 0$ such that $P_r\bigl(\frac{c}{r + L}\bigr)$ holds unconditionally for every $r \ge r_0$ and every finite weighted graph $(V, \mu, W)$. In particular, $\liminf_{r \to \infty} r(1 - \delta_{K_r}^*) \ge c_1$.
+\end{lemma}
+
+\begin{proof}
+By monotonicity of $P_r$ in its deficit, it suffices to prove the lemma for rational $c$, choosing a slightly larger rational below $c_1$ for any real target. Fix rational $c \in (0, c_1)$ and put $\eta = 1 - 2c - \mu c^2 > 0$. By Theorem~B(3) and Proposition~2.2 of~\cite{Kurz2026Frac}, $P_r(0.428/r)$ holds for all $r \ge 4$. Fix $r_0 \ge 100$ sufficiently large (chosen below) and put $L = \lceil (c/0.428) r_0 \rceil$ (or $L = 0$ if $c \le 0.428$), so that $\frac{c}{r_0 + L} \le \frac{0.428}{r_0}$, establishing the induction base $P_{r_0}\bigl(\frac{c}{r_0 + L}\bigr)$.
+
+For $r > r_0$, set $x = \frac{1}{r + L} \le \frac{1}{r_0}$ and $\theta = r x = \frac{r}{r + L}$. Uniformly for all $r \ge r_0$,
+\[
+\theta_0 \;:=\; \frac{1}{1 + c/0.428 + 1/r_0} \;\le\; \theta \;\le\; 1,
+\]
+with $\theta_0 > 0.47$. We apply Theorem~3.3 of~\cite{Kurz2026Frac} to transfer $P_{r-1}(\beta) \Rightarrow P_r(d)$ on the single $Z$-slice $[0, z]$ with rational parameters
+\begin{gather*}
+d = c x, \qquad \beta = \frac{c}{r - 1 + L} = \frac{c x}{1 - x}, \qquad \lambda = \theta c, \\
+z = \left(\frac{c^2}{4} + \delta_z\right) x, \qquad L_{\mathrm{box}} = 2 c x, \qquad \kappa = x^2,
+\end{gather*}
+where we choose rational $0 < \delta_z < \min(10^{-3}, \eta/100)$. As $x \le 1/r_0 \to 0$ uniformly in $\theta \in [\theta_0, 1]$ (with all implied $O(\cdot)$ constants explicit rational functions of $c, \theta_0$):
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \emph{Sign and box conditions:} $h_0 = \beta(1 - z - d) - d = c(1 - c - \frac{c^2}{4} - \delta_z)x^2 + O(x^3) > 0$ (since $1 - c - c^2/4 > 0.47$), $S_0 = 1 - O(x) > d$, $\gamma_\lambda = (r - 3\theta c)/2 \ge \theta c = \lambda > 0$, $2\lambda \le r$, and $q D_0 = r(1 - O(x)) > 2 d$ (where $q = r - 2$). Further,
+\begin{gather*}
+\frac{\frac{r-1}{4}d^2 + dz + v_0}{S_0} \;\le\; \frac{\frac{c^2}{4}x + O(x^2)}{1 - O(x)} \;<\; z, \\
+(1 - 2cx)^2\!\left(1 + \frac{2(cx + O(x^3))}{1 - O(x)}\right) \;=\; 1 - 2cx + O(x^2) \;<\; 1,
+\end{gather*}
+and $r d + \frac{r}{2}(d + v_0)^2/S_0 = \theta c + O(x) < q D_0 - 2d = \Theta(r)$.
+\item \emph{Monotonicity and convexity conditions:} $r - O(x) > 0$ holds in the first two scalar inequalities, and $r d^2 - O(x^3) = \theta c^2 x - O(x^3) > \frac{r d^2}{2 S_0} = \frac{1}{2}\theta c^2 x + O(x^2)$ holds in the third.
+\item \emph{Leading-order cancellation in $Q(Z')$, $B$, and $\Pi_e(t)$:} Write $Z' = Z_1 x$ with $Z_1 \in [0, c^2/4 + \delta_z]$. Then $h(Z') = c(1 - c - Z_1)x^2 + O(x^3)$ and $q D(Z') - 2d = \theta/x + O(1)$. The $\theta$-matched choice $\lambda = \theta c$ cancels the $Z_1 x$ terms in $Q(Z')$ identically to leading order:
+\[
+Q(Z') \;=\; \theta c(1 - c - Z_1) x + \lambda Z_1 x + O(x^2) \;=\; \theta c(1 - c) x + O(x^2)
+\]
+uniformly on $[0, z]$, so its quadratic Bernstein minimum satisfies $Q_{\min} = \theta c(1 - c)x + O(x^2)$. Moreover, $F_+ = \theta c^2 x + O(x^2)$ and $A = O(x^3)$ (since $v_+ = O(x^3)$, $L_{\mathrm{box}} d = 2 c^2 x^2$, and $\gamma_\lambda = O(1/x)$, giving $\gamma_\lambda (v_+ + L_{\mathrm{box}} d)^2 = O(x^3)$). Dividing by $r - 1 = \theta/x - 1$ cancels $\theta$:
+\[
+B \;=\; \frac{Q_{\min} - F_+ - A}{r - 1} \;=\; c(1 - 2c) x^2 + O(x^3).
+\]
+Finally, for both $e \in \{0, 1\}$ and all $t \in [0, 1]$, we have $u = t c x$, $w = O(x^2)$, $P = t c x + O(x^2)$, $\mathrm{den} = 1 - O(x)$, and $\gamma_\lambda = \frac{\theta}{2x} + O(1)$, whence
+\begin{align*}
+\Pi_e(t) &\;=\; c(1 - 2c) x^2 - c(1 - t)x\!\left(\theta c \cdot t c x + \frac{\theta}{2x} t^2 c^2 x^2\right) + O(x^3) \\
+&\;=\; c x^2 \Bigl[1 - 2c - \theta c^2 (1 - t)\bigl(t + t^2/2\bigr)\Bigr] + O(x^3) \\
+&\;\ge\; c x^2 (1 - 2c - \mu c^2) + O(x^3) \;=\; c \eta x^2 + O(x^3) \;>\; 0,
+\end{align*}
+because $\theta \le 1$ and $\max_{t \in [0, 1]} (1 - t)(t + t^2/2) = \mu$ (attained at $t_* = (\sqrt{7} - 1)/3$).
+\end{enumerate}
+Choosing $r_0$ large enough to absorb all $O(x)$ remainders into $\frac{1}{2} c \eta$, all parameters are rational and Theorem~3.3 of~\cite{Kurz2026Frac} applies at every $r > r_0$, completing the induction.
+\end{proof}
+
+\subsection{Deterministic continuum and lattice construction}\label{sec:det-all-dim}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-dim}]
+\emph{Part (a): Continuum $\R^d$.} Set $c = \rho v < c_1$ and pick $c' \in (c, c_1)$. By Lemma~\ref{lem:c1}, there exist integers $r_0^{\mathrm{cl}} \ge 4$ and $L \ge 0$ such that $P_N\bigl(\frac{c'}{N + L}\bigr)$ holds for every $N \ge r_0^{\mathrm{cl}}$ and every finite weighted graph. Choose a sequence $\ell \to \infty$ with $\ell > 2 r_0$ and
+\[
+N = N(\ell) := \lfloor \rho \ell^d \rfloor \;\ge\; \max\!\left(r_0^{\mathrm{cl}},\ \left\lceil \frac{c L}{c' - c} \right\rceil\right),
+\]
+and choose integers $m = m(\ell) \in \N$ so that the mesh $h = h_\ell := \ell / m$ satisfies $h_\ell < r_0 / 4$ and $h_\ell \to 0$. Since $N \le \rho \ell^d$, we have $v / \ell^d \le c / N \le c' / (N + L)$.
+
+Identify the torus $\mathbb{T}_\ell = (\R / \ell \Z)^d$ with $[-\ell/2, \ell/2)^d$. Define $g_\ell \colon \mathbb{T}_\ell \to [0, 1]$ by $g_\ell(z) = g(z)$ on $(-\ell/2, \ell/2)^d$ and $g_\ell(z) = 1$ on the null boundary $\partial[-\ell/2, \ell/2)^d$. Then $g_\ell$ is measurable, even a.e.\ on $\mathbb{T}_\ell$, vanishes a.e.\ on $\{z : \|z\|_{\mathbb{T}_\ell, \infty} < r_0\}$, and satisfies $v_\ell := \int_{\mathbb{T}_\ell}(1 - g_\ell(z))\,dz \le v$ with $v_\ell \uparrow v$.
+
+Partition $\mathbb{T}_\ell$ into $M = m^d$ congruent cubes $C_a = a h + [0, h)^d$ indexed by $a \in V_m = (\Z / m\Z)^d$, each of volume $h^d = \ell^d / M$. Define the finite weighted graph $(V_m, \mu, W)$ with uniform weights $\mu_a = 1/M$ and symmetric edge weights
+\[
+W_{ab} \;=\; \frac{1}{h^{2d}} \int_{C_a} \int_{C_b} g_\ell(u - v)\,du\,dv \;\in\; [0, 1].
+\]
+Because $h < r_0 / 4$, any $u, v \in C_a$ satisfy $\|u - v\|_{\mathbb{T}_\ell, \infty} \le h < r_0$, so $W_{aa} = 0$ identically. For every $a \in V_m$,
+\[
+\sum_{b \in V_m} \mu_b(1 - W_{ab}) \;=\; 1 - \frac{1}{h^d}\int_{C_a}\!\left(\frac{1}{\ell^d}\int_{\mathbb{T}_\ell} g_\ell(u - v)\,dv\right) du \;=\; \frac{v_\ell}{\ell^d} \;\le\; \frac{v}{\ell^d} \;\le\; \frac{c'}{N + L}.
+\]
+
+By $P_N\bigl(\frac{c'}{N+L}\bigr)$, $(V_m, \mu, W)$ admits nonnegative weights $w(Q)$ on support $N$-cliques $Q \subseteq V_m$ with $\sum_{Q \ni a, b} w(Q) = \mu_a \mu_b W_{ab}$ for all $a \neq b$. Summing over unordered pairs yields total mass
+\[
+Z_w \;=\; \sum_Q w(Q) \;=\; \frac{1 - v_\ell / \ell^d}{N(N - 1)} \;>\; 0,
+\]
+so $p_\ell(Q) = w(Q)/Z_w$ defines a probability law on support $N$-cliques. Sample $Q \sim p_\ell$, draw independent uniform points $U_a \sim \mathrm{Unif}(C_a)$ ($a \in Q$), draw an independent uniform shift $S \sim \mathrm{Unif}(\mathbb{T}_\ell)$, and set $\Phi_\ell = \{U_a + S \bmod \ell\Z^d : a \in Q\}$. For distinct $a, b \in Q$ with $p_\ell(Q) > 0$, $W_{ab} > 0$ implies that some pair $(u_0, v_0) \in C_a \times C_b$ has $\|u_0 - v_0\|_{\mathbb{T}_\ell, \infty} \ge r_0$, so by the triangle inequality every $(u, v) \in C_a \times C_b$ satisfies
+\[
+\|(u + S) - (v + S)\|_{\mathbb{T}_\ell, \infty} \;=\; \|u - v\|_{\mathbb{T}_\ell, \infty} \;\ge\; r_0 - 2 h \;>\; \frac{r_0}{2}.
+\]
+Averaging over $S$ gives a $\mathbb{T}_\ell$-translation-invariant process of intensity $\rho_\ell = N/\ell^d$ and pair density
+\[
+\rho_{2, \ell}^{\mathbb{T}_\ell}(x, y) \;=\; \frac{N(N - 1)}{\ell^{2d}(1 - v_\ell/\ell^d)} \cdot \frac{1}{\ell^d}\int_{\mathbb{T}_\ell} W_{a(x - s), a(y - s)}\,ds,
+\]
+where $a(u) \in V_m$ denotes the unique cell containing $u$.
+
+Periodically repeat $\Phi_\ell$ to obtain $\Psi_\ell = \Phi_\ell + \ell\Z^d$ on $\R^d$. Each $\Psi_\ell$ is exactly $\R^d$-translation-invariant with intensity $\rho_\ell \to \rho$, and since $\ell > 2 r_0$ its points are deterministically $r_0/2$-separated in $\|\cdot\|_\infty$. Every bounded Borel set $B \subset \R^d$ therefore obeys the deterministic packing bound $\Psi_\ell(B) \le \vol(B^{r_0/4})/(r_0/2)^d =: K(B) < \infty$. On the Polish space $\mathcal{N}(\R^d)$ of locally finite counting measures with the vague topology (see Kallenberg~\cite{Kallenberg2017}), the closed subset $\mathcal{N}_{r_0/2}(\R^d)$ of $r_0/2$-separated simple configurations carries every $\Psi_\ell$, and the deterministic box bound implies Prokhorov tightness. Pass to a weakly convergent subsequence $\Psi_{\ell_k} \Rightarrow \Psi$. By the Portmanteau theorem, $\Psi$ is $\R^d$-translation-invariant, simple, and $r_0/2$-separated a.s., with $\Psi(B) \le K(B)$ a.s.
+
+For every $f \in C_c(\R^d)$, $\mu \mapsto \int f \, d\mu$ is continuous and bounded on $\mathcal{N}_{r_0/2}(\R^d)$, so $\E\int f \, d\Psi = \rho \int f(x)\,dx$. For any $F \in C_c(\R^d \times \R^d)$ supported in $[-R, R]^{2d}$, pick a continuous cutoff $\chi \colon [0, \infty) \to [0, 1]$ equal to $0$ on $[0, r_0/4]$ and $1$ on $[r_0/2, \infty)$. On $\mathcal{N}_{r_0/2}(\R^d)$,
+\[
+\sum_{x \neq y \in \mu} F(x, y) \;=\; \iint F(x, y)\,\chi(\|x - y\|_\infty)\,\mu(dx)\,\mu(dy)
+\]
+is vaguely continuous and bounded by $\|F\|_\infty K([-R, R]^d)^2$, so its expectation converges along $\Psi_{\ell_k} \Rightarrow \Psi$. Once $\ell > 4 R + 4 h$, no two points in $[-R, R]^d$ are distinct $\ell\Z^d$-translates of the same point of $\Phi_\ell$, and $g_\ell(x - y) = g(x - y)$ on $[-R - h, R + h]^{2d}$. Periodize $F$ to $\tilde F(x, y) := \sum_{k, m \in \Z^d} F(x + k\ell, y + m\ell) \in C(\mathbb{T}_\ell \times \mathbb{T}_\ell)$ before translating, so that $\tilde F$ agrees with $F$ on $[-\ell/2, \ell/2)^{2d}$. Putting $\bar F_s(a, b) = h^{-2d}\int_{C_a}\int_{C_b} \tilde F(u + s, v + s)\,du\,dv$, Fubini's theorem and the definition of $W_{ab}$ give
+\[
+\iint_{\mathbb{T}_\ell^2} \tilde F(u + s, v + s) W_{a(u), a(v)}\,du\,dv
+\;=\; \iint_{\mathbb{T}_\ell^2} \bar F_s\bigl(a(u'), a(v')\bigr) g_\ell(u' - v')\,du'\,dv'.
+\]
+Since $|\bar F_s(a(u'), a(v')) - \tilde F(u' + s, v' + s)| \le \omega_F(h)$ (the $\ell_\infty$-modulus of continuity of $F$), both functions vanish outside a translate of $[-R - h, R + h]^{2d}$ in $\mathbb{T}_\ell^2$, and $0 \le g_\ell \le 1$, averaging over $s \in \mathbb{T}_\ell$ gives error at most $\omega_F(h)(2R + 2h)^{2d} \to 0$. As $\frac{N(N - 1)}{\ell^{2d}(1 - v_\ell/\ell^d)} \to \rho^2$, we obtain $\E\sum_{x \neq y \in \Psi} F(x, y) = \rho^2 \iint F(x, y) g(x - y)\,dx\,dy$ for all $F \in C_c(\R^{2d})$, completing Part~(a).
+
+\emph{Part (b): Lattice $\Z^d$.} The proof is identical and simpler (no mesh refinement or jitter): take odd integers $\ell \to \infty$, identify $(\Z / \ell\Z)^d$ ($M = \ell^d$) with its centered representatives $\{-\lfloor \ell/2 \rfloor, \dots, \lfloor \ell/2 \rfloor\}^d$, define $g_\ell(z) = g(z)$ on this symmetric box, and set $W_{xy} = g_\ell(x - y)$ for $x \neq y$ and $W_{xx} = 0 = g(0)$. Then $\sum_y \frac{1}{M}(1 - W_{xy}) = v_\ell / \ell^d \le c'/(N + L)$ for $N = \lfloor \rho \ell^d \rfloor$ large. Apply $P_N\bigl(\frac{c'}{N+L}\bigr)$, average over torus shifts, periodically repeat on $\Z^d$, and pass to a weak limit in the compact product space $\{0, 1\}^{\Z^d}$ (where every cylinder indicator is continuous and bounded).
+\end{proof}
+
+\subsection{Analytic comparison with cluster-expansion bounds for the unit step}\label{sec:benchmarks}
+
+For the Euclidean unit-step function, Kuna, Lebowitz, and Speer~\cite[Theorem~3.1]{KLS2007} established realizability of the product ansatz $\rho_n(x_1, \dots, x_n) = \rho^n \prod_{i < j} \one_{\{|x_i - x_j| > 1\}}$ via uniform finite-volume analyticity with inserted roots, yielding the uniform lower bound $c \ge 1/e \approx 0.367879$ in every dimension $d \ge 1$. Fern\'andez, Procacci, and Scoppola~\cite[(11)]{FPS2007} sharpened this sufficient bound to $c_{\mathrm{FPS}}(d) = \sup_{u > 0} u / \Xi_d(u)$, where
+\[
+\Xi_d(u) \;=\; 1 + u + \sum_{n \ge 2} g_n(d)\,\frac{u^n}{n!}, \qquad
+g_n(d) \;=\; \Prob\!\left(\min_{1 \le i < j \le n} |X_i - X_j| > 1\right)
+\]
+for $n$ i.i.d.\ uniform points $X_1, \dots, X_n$ in the unit ball $B \subset \R^d$.
+
+We prove completely analytically (without simulation or finite-mesh approximation) that $c_{\mathrm{FPS}}(d) < c_1$ for \emph{every} $d \ge 4$. Set $A_d(t) = \int_0^t \sin^d s\,ds$ and $\varepsilon_d = 1 - g_2(d) = \eta_{\core}(d)$. Interchanging the radial and cap integrals in Section~\ref{sec:euclidean} (noting $V_d / (2 V_{d-1}) = A_d(\pi/2)$) multiplies the cap integrand $(1 - s^2)^{(d-1)/2}$ by $\min(2s, 1)^d$:
+\[
+\varepsilon_d \;=\; \frac{1}{A_d(\pi/2)}\int_0^1 \min(2s, 1)^d (1 - s^2)^{(d-1)/2}\,ds \;=\; \frac{3 A_d(\pi/3)}{2 A_d(\pi/2)},
+\]
+where substituting $s = \sin u$ on $[0, 1/2]$ (and then $2u \mapsto v$) gives $\frac{1}{2}A_d(\pi/3)$ while $s = \cos u$ on $[1/2, 1]$ gives $A_d(\pi/3)$. Moving from $d$ to $d + 1$ reweights the normalized density $\sin^d u / A_d(\pi/2)$ on $[0, \pi/2]$ by the strictly increasing function $\sin u$, so $\varepsilon_d$ decreases strictly with $d$ and $g_2(d) = 1 - \varepsilon_d$ increases strictly with $d$.
+
+Direct integration gives $A_5(\pi/3) = 53/480$ and $A_5(\pi/2) = 8/15$, whence $g_2(5) = 353/512$. By monotonicity, $g_2(d) \ge 353/512$ for all $d \ge 5$. Keeping only the quadratic term beyond $1 + u$ in $\Xi_d(u)$ (since $g_n(d) \ge 0$) gives, for every $d \ge 5$ and every $u > 0$,
+\[
+\frac{\Xi_d(u)}{u} \;\ge\; 1 + \frac{1}{u} + \frac{353}{1024} u \;\ge\; 1 + \sqrt{\frac{353}{256}},
+\qquad
+c_{\mathrm{FPS}}(d) \;\le\; \left(1 + \sqrt{\frac{353}{256}}\right)^{-1} \;<\; 0.460 \;<\; c_1.
+\]
+
+Dimension $d = 4$ also requires no simulation. Exact integration yields $g_2(4) = \frac{9\sqrt{3}}{8\pi} > 0.62$ (so $\varepsilon_4 < 0.38$). For three i.i.d.\ uniform points $X_1, X_2, X_3 \in B$, two pairwise collision events sharing $X_1$ intersect with probability $p = \E[I(X_1)^2] \ge \varepsilon_d^2$ by Cauchy--Schwarz, while the triple intersection has probability at most $p$. Inclusion--exclusion therefore yields $g_3(d) \ge 1 - 3\varepsilon_d + 2\varepsilon_d^2$, which at $d = 4$ gives $g_3(4) \ge (1 - 0.38)(1 - 0.76) = 0.1488$. Applying the tangent bound $1/u \ge 5/4 - 25 u / 64$ (valid for all $u > 0$ since $(5u - 8)^2 \ge 0$) and completing the square gives, for every $u > 0$,
+\[
+\frac{\Xi_4(u)}{u} \;\ge\; 1 + \frac{1}{u} + 0.31 u + 0.0248 u^2
+\;\ge\; \frac{9}{4} - \frac{25}{64} u + 0.31 u + 0.0248 u^2
+\;>\; 2.184,
+\]
+proving $c_{\mathrm{FPS}}(4) < 0.458 < c_1$.
+
+In summary: \emph{For the unit step, $c_1$ exceeds the Fern\'andez--Procacci--Scoppola sufficient bound in every dimension $d \ge 4$. We draw no conclusion about the true Mayer radius.} In low dimensions $d \in \{1, 2, 3\}$, existing cluster-expansion and 1D renewal bounds remain stronger. Table~\ref{tab:middle-dims} records exact $g_2(d)$ values alongside supplementary Monte Carlo and numerical Bonferroni estimates of $c_{\mathrm{FPS}}(d)$.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of Theorem~\ref{thm:all-dim} ($c_1 \approx 0.4657703$) against $c_{\mathrm{FPS}}(d)$~\cite{FPS2007}. Monte Carlo entries use $5{\cdot}10^6$ trials per dimension, with $\pm$ bars denoting coefficientwise three-standard-error perturbations ($d = 1$ is exact). The Bonferroni column reports numerical estimates of $\sup_{u>0} u / \bigl(1 + u + \sum_{n \ge 2} \max(0, 1 - \binom{n}{2}\varepsilon_d)u^n/n!\bigr)$. The final column summarizes the analytic, simulation-free proof above ($c_{\mathrm{FPS}}(4) < 0.458$ and $c_{\mathrm{FPS}}(d) < 0.460$ for all $d \ge 5$).}\label{tab:middle-dims}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$d$ & Exact $g_2(d)$ & $c_{\mathrm{FPS}}(d)$ (MC est.) & Bonferroni UB (num.\ est.) & $c_1 > c_{\mathrm{FPS}}(d)$? \\
+\midrule
+$1$ & $0.250000$ & $0.585786$ (exact) & $0.585786$ & No \\
+$2$ & $0.413497$ & $0.51196 \pm 0.00023$ & $0.523727$ & No \\
+$3$ & $0.531250$ & $0.47336 \pm 0.00018$ & $0.492423$ & No \\
+$4$ & $0.620245$ & $0.44871 \pm 0.00015$ & $0.473088$ & Yes (analytic, $< 0.458$) \\
+$5$ & $0.689453$ & $0.43154 \pm 0.00013$ & $0.453383$ & Yes (analytic, $< 0.460$) \\
+$6$ & $0.744294$ & $0.41901 \pm 0.00011$ & $0.432747$ & Yes (analytic, $< 0.460$) \\
+$8$ & $0.824040$ & $0.40187 \pm 0.00008$ & $0.410248$ & Yes (analytic, $< 0.460$) \\
+$12$ & $0.913452$ & $0.38407 \pm 0.00005$ & $0.386251$ & Yes (analytic, $< 0.460$) \\
+$16$ & $0.956113$ & $0.37601 \pm 0.00004$ & $0.376543$ & Yes (analytic, $< 0.460$) \\
+$\infty$ & $1$ & $1/e = 0.367879$ & $1/e = 0.367879$ & Yes ($+26.6\%$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Obstructions and Dual Characterization}\label{sec:obstructions}
+
+\subsection{Why small core overlap alone fails: the \texorpdfstring{$C_5$}{C5} blow-up obstruction}\label{sec:c5}
+
+Take $\Gamma = \Z_m \times \Z_5 \times \Z_J$ and forbid the identity $(0, 0, 0)$ together with all $(i, \pm 1, 0)$ ($i \in \Z_m$). The nonloop forbidden graph consists of $J$ disjoint balanced blow-ups of a $5$-cycle and is triangle-free (as in the disconnected-complement obstructions of~\cite{DHLP2025}). Here $D = 2m + 1$ and $\eta_{\core} = (6m + 1)/(2m + 1)^2 \to 0$ as $m \to \infty$, because each nonzero forbidden offset has $2$ common forbidden neighbors. Yet for $m \ge 2$, distinct vertices in the same blow-up class share $2m$ forbidden neighbors, giving $\eta_{\ext} = 2m/(2m + 1) \to 1$.
+
+Normalize a hypothetical fractional $K_n$-decomposition of $\Cay(\Gamma, \Gamma \setminus B)$ to a random $n$-clique and average over translations. Putting $v = 5 m J$, the occupancy $Z$ of a single copy $\Z_m \times \Z_5 \times \{0\}$ satisfies
+\[
+\E[Z] \;=\; \frac{n}{J}, \qquad \E[Z(Z - 1)] \;=\; n(n - 1)\frac{5 m(5 m - D)}{v(v - D)}.
+\]
+Sending $m, J \to \infty$ with $n D / v \to c$ gives $\E[Z] \to 5 c / 2$ and $\E[Z(Z - 1)] \to 15 c^2 / 4$. The integer inequality $(Z - 2)(Z - 3) \ge 0$ forces
+\[
+\frac{15}{4} c^2 - 10 c + 6 \;\ge\; 0,
+\]
+which fails for all $(20 - 2\sqrt{10})/15 \approx 0.911696 < c \le 1$ (reaching $-1/4$ at $c = 1$). This demonstrates why omitting the exterior overlap bound $\eta_{\ext}$ breaks Theorem~\ref{thm:group}, though it does not assert necessity of either smallness hypothesis for every individual graph.
+
+\subsection{Dual nonnegativity criterion}\label{sec:dual}
+
+On the compact space $\mathcal{N}_1(\R^d)$ of $1$-separated configurations in $\R^d$, consider all nonnegative observables of the form
+\[
+A + \sum_i h_1(x_i) + \sum_{i \neq j} h_2(x_i, x_j) \;\ge\; 0,
+\]
+with real constant $A$ and continuous compactly supported test functions $h_1, h_2$. As in Kuna, Lebowitz, and Speer~\cite{KLS2011}, the unit-step target moments at normalized intensity $c$ are realizable if and only if every such nonnegative observable satisfies
+\[
+A + c \int h_1\,d\lambda + c^2 \iint h_2(x, y) E(x - y)\,d\lambda(x)\,d\lambda(y) \;\ge\; 0.
+\]
+Necessity is immediate by taking expectations. For sufficiency, on any finite list of test functionals the attainable moment set under probability laws on $\mathcal{N}_1(\R^d)$ is compact and convex, so Hahn--Banach separation produces a violating observable if the target is missed; compactness of probability laws on $\mathcal{N}_1(\R^d)$ and the finite intersection property then give simultaneous attainment, and averaging over translations in expanding cubes with a weak limit restores stationarity. On a compact torus, Haar averaging yields a translation-invariant pair potential; in $\R^d$, any integrable continuous difference potential $\phi$ with $\alpha|S| + \sum_{x \neq y \in S}\phi(x - y) \ge 0$ on every finite $1$-separated set $S$ satisfies $c\alpha + c^2 \int E\phi\,d\lambda \ge 0$ by restriction to expanding cubes and dominated convergence (we make no claim of a converse for this smaller class).
+
+\section{Deterministic Verification, Scope, and Provenance}\label{sec:verify}
+
+The proofs of Theorems~\ref{thm:euclidean}--\ref{thm:all-dim} and Corollary~\ref{cor:hamming} are purely mathematical (with Lemma~\ref{lem:c1} invoking the Lean-formalized Theorem~3.3, Theorem~B(3), and Proposition~2.2 of~\cite{Kurz2026Frac}). As a sanity check on the algebraic identities, normalizations, and numerical inequalities, the zero-dependency Python~3 script \texttt{scripts/verify\_realizability.py} reproduces six deterministic verification suites summarized in Table~\ref{tab:verify}.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of deterministic checks executed by \texttt{scripts/verify\_realizability.py} (zero third-party dependencies, \texttt{python3 -B -W error}).}\label{tab:verify}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+\toprule
+Check & Verified result \\
+\midrule
+Exact rational matching after clipping on $\Z_9$ & All $27$ allowed pairs equal $5308725321/4028209561600 = (q b)^2$; $0$ forbidden pairs. \\
+Cyclic overlap inequalities on $\Z_2, \dots, \Z_{21}$ & Both cubic bounds pass across all $4{,}092$ symmetric subsets containing $0$. \\
+$C_5$ blow-up, flag laws, and $K_{3,3,3,3}$ tilt & Obstruction $-1/4$ at $c = 1$; $3{,}270$ exact rational flag laws; uniform $K_3$ edge prob.\ $1/18$. \\
+Filters, $\Z_9$ iteration, covariance, martingale & $N = 2048$: $A \approx 1.00057$, $|G|_1 \approx 71.74$; $\Z_9$ TV $8.1{\cdot}10^{-2} \to 3.9{\cdot}10^{-7}$; 3-site interp.\ $0.0547122816448$; $1{,}000$ paths max err $\le 3{\cdot}10^{-15}$. \\
+Euclidean quadrature and cumulant majorant & Core $G(x)$ and energy $g(x)$ checked for $d \in \{20, 50, 100, 200, 400\}$; $M < 10^{26}$; $d = 10^6$ branch inequalities hold. \\
+Exact integer Hamming-ball overlaps ($\F_2^m$) & All $9$ cases ($\rho \in \{0.10, 0.25, 0.40\}$, $m \in \{50, 100, 200\}$) satisfy Corollary~\ref{cor:hamming} bounds. \\
+Theorem~\ref{thm:all-dim} exact $\mathbb{Q}$ Bernstein checks & $16$-subinterval cubic certificates pass on $8$ sampled $(c, L, r)$ triples at $c \in \{0.4650, 0.4657\}$ ($r \le 5{\cdot}10^7$). \\
+Analytic FPS proof ($d \ge 4$) and Bonferroni est. & $\varepsilon_d = \frac{3 A_d(\pi/3)}{2 A_d(\pi/2)}$ checked for $d \in \{1,2,3,4,5,6,8,12,16\}$; exact $g_2(5)=353/512 \implies c_{\mathrm{FPS}}<0.460$ ($d \ge 5$); exact $d=4$ bound $> 2.184 \implies c_{\mathrm{FPS}}(4)<0.458$; numerical Bonferroni est.\ $0.4534$ ($d=5$), $0.4327$ ($d=6$). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Lean~4.37.0 companion library.}
+A standalone Lean~4.37.0 companion library in \texttt{lean/} verifies $61$ public theorems across two \texttt{module}-headed files (\texttt{RealizabilityUniformAndFPS.lean}, $35$ theorems; \texttt{HammingBallAndCayley.lean}, $26$ theorems), with complete signature and axiom auditing in \texttt{Audit.lean} strictly over standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), zero \texttt{sorry}, and fresh kernel replay via \texttt{leanchecker}. It formalizes the Lemma~\ref{lem:c1} and Theorem~\ref{thm:all-dim} constants ($\mu, t_*, c_1$), cubic optimality of $t_*$, six-digit bracket $0.465770 < c_1 < 0.465771$, KLS improvement $c_1 e > 1.266$, the complete Section~\ref{sec:benchmarks} analytic FPS comparison for all $d \ge 4$ (sine-power integral monotonicity, $g_2(5) = 353/512$, $g_2(4) = 9\sqrt{3}/(8\pi)$, inclusion--exclusion $g_3$ bound, and the $d = 4$ completing-the-square inequality), the full Section~\ref{sec:cor-prop-proofs} coordinatewise-tilting Hamming-ball overlap proof for Corollary~\ref{cor:hamming}, the finite-group spectral upper bound of Proposition~\ref{prop:sharpness}(a), and the Section~\ref{sec:c5} $C_5$ blow-up overlap formulas and limiting obstruction ($-1/4$ at $c = 1$). Theorems~\ref{thm:euclidean}--\ref{thm:group}, Proposition~\ref{prop:sharpness}(b), the geometric lens-volume derivation of $\varepsilon_d$, the $O(x)$ remainder induction of Lemma~\ref{lem:c1}, and the continuum and lattice transfer of Theorem~\ref{thm:all-dim} remain conventional mathematical proofs in this manuscript.
+
+\paragraph{Explicit scope boundaries.}
+To avoid any misunderstanding of what is proved here, we record six explicit boundaries:
+\begin{enumerate}[label=(\roman*),nosep]
+\item \emph{No sphere-packing improvement:} Theorem~\ref{thm:euclidean} achieves packing fraction $2^{-d}(1 - e^{-0.13 d})$, strictly below the Minkowski--Hlawka and Rogers--Venkatesh sphere-packing bounds.
+\item \emph{Endpoint $c = 1$:} Kuna, Lebowitz, and Speer~\cite[Appendix~1]{KLS2007} exclude $c = 1$ in dimension one. Our construction leaves the endpoint unresolved in higher dimensions.
+\item \emph{True Mayer radius:} For the unit step, $c_1$ exceeds the Fern\'andez--Procacci--Scoppola sufficient bound in every dimension $d \ge 4$. We draw no conclusion about the true Mayer radius.
+\item \emph{No general Torquato--Stillinger resolution:} We make no claim regarding arbitrary prescribed pair correlations outside the density regimes of Theorems~\ref{thm:euclidean} and~\ref{thm:all-dim}.
+\item \emph{Non-optimality of constants:} No claim of optimality is made for the exponent $0.13$ (or $\frac{1}{4}\log(27/16)$), the threshold $d \ge 10^6$, the prefactor $10^{104}$, or the upper limit $(1 - o(1))U$ across arbitrary forbidden sets $B$.
+\item \emph{Low dimensions $d \le 3$:} Theorem~\ref{thm:all-dim} does not improve known low-dimensional unit-step realizability bounds for $d \in \{1, 2, 3\}$.
+\end{enumerate}
+
+\paragraph{Provenance and AI disclosure.}
+The author set the mathematical goals and directed the research. AI systems contributed substantially to proof exploration, exposition, and deterministic verification scripts. The arguments in Sections~\ref{sec:setting}--\ref{sec:obstructions} rest on conventional mathematical proof (backed by the finite-case and exact-rational checks in \texttt{scripts/verify\_realizability.py}, with Lemma~\ref{lem:c1} building on the Lean~4.37.0-formalized step-transfer theorem of~\cite{Kurz2026Frac}). The author has not verified every line of the manuscript independently by hand, and the manuscript has not yet undergone external human probabilist peer review. Corrections and comments are welcome at \texttt{james.kurz@gmail.com}.
+
+\begin{thebibliography}{99}
+
+\bibitem{CIK2016}
+E.~Caglioti, M.~Infusino, and T.~Kuna,
+\emph{Translation invariant realizability problem on the $d$-dimensional lattice: an explicit construction},
+Electron.\ Commun.\ Probab.\ \textbf{21} (2016), no.~45, 1--9, \texttt{arXiv:1510.02954}.
+
+\bibitem{DHLP2025}
+M.~Delcourt, C.~Henderson, T.~Lesgourgues, and L.~Postle,
+\emph{Beyond Nash--Williams: Counterexamples to clique decomposition thresholds for all cliques larger than triangles},
+preprint (2025), \texttt{arXiv:2508.20819}.
+
+\bibitem{FPS2007}
+R.~Fern\'andez, A.~Procacci, and B.~Scoppola,
+\emph{The analyticity region of the hard sphere gas. Improved bounds},
+J.\ Stat.\ Phys.\ \textbf{128} (2007), 1139--1143.
+
+\bibitem{Freedman1975}
+D.~A.~Freedman,
+\emph{On tail probabilities for martingales},
+Ann.\ Probab.\ \textbf{3} (1975), no.~1, 100--118.
+
+\bibitem{JoosSmith2026}
+F.~Joos and Z.~Smith,
+\emph{Fractional clique decompositions in random hypergraphs},
+preprint (2026), \texttt{arXiv:2609.29943}.
+
+\bibitem{Kallenberg2017}
+O.~Kallenberg,
+\emph{Random Measures, Theory and Applications},
+Probability Theory and Stochastic Modelling, vol.~77, Springer, Cham, 2017.
+
+\bibitem{KLS2007}
+T.~Kuna, J.~L.~Lebowitz, and E.~R.~Speer,
+\emph{Realizability of point processes},
+J.\ Stat.\ Phys.\ \textbf{129} (2007), 417--439, \texttt{arXiv:math-ph/0612075}.
+
+\bibitem{KLS2011}
+T.~Kuna, J.~L.~Lebowitz, and E.~R.~Speer,
+\emph{Necessary and sufficient conditions for realizability of point processes},
+Ann.\ Appl.\ Probab.\ \textbf{21} (2011), no.~4, 1253--1281, \texttt{arXiv:0910.1710}.
+
+\bibitem{Kurz2026Frac}
+J.~Kurz,
+\emph{Minimum Degree Bounds for Fractional Clique Decompositions},
+preprint (2026), Zenodo \href{https://doi.org/10.5281/zenodo.25776702}{\texttt{10.5281/zenodo.25776702}}.
+
+\bibitem{LastPenrose2017}
+G.~Last and M.~Penrose,
+\emph{Lectures on the Poisson Process},
+IMS Textbooks, vol.~7, Cambridge University Press, Cambridge, 2017.
+
+\bibitem{Montgomery2017}
+R.~Montgomery,
+\emph{Fractional clique decompositions of dense graphs},
+preprint (2017), \texttt{arXiv:1711.03382}.
+
+\bibitem{TS2006}
+S.~Torquato and F.~H.~Stillinger,
+\emph{Exactly solvable disordered sphere-packing model in arbitrary-dimensional Euclidean spaces},
+Phys.\ Rev.\ E \textbf{73} (2006), 031106, \texttt{arXiv:cond-mat/0603316}.
+
+\bibitem{VGT2026}
+C.~Vanoni, A.~Guo, and S.~Torquato,
+\emph{Analysis of conjectural improvements to Minkowski's lower bound on the sphere packing density},
+preprint (2026), \texttt{arXiv:2608.00920v3}.
+
+\end{thebibliography}
+
+\end{document}

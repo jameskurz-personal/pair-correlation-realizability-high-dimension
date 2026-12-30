@@ -1,0 +1,252 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "PhysicsRealizability: Lean 4.37.0 Companion for Unit-Step Pair Correlations and Cayley Fractional Clique Decompositions"
+  description: >-
+    Lean 4.37.0 companion library formalizing the exact algebraic, variational, integral,
+    coordinatewise-tilting, finite-group spectral, and obstruction results from the paper
+    "Exact Unit-Step Pair Correlations in High Dimension and Fractional Clique Decompositions
+    from Small Overlaps" (James Kurz, December 2026). The library comprises 3 Lean files
+    (RealizabilityUniformAndFPS.lean, HammingBallAndCayley.lean, and Audit.lean) with 61
+    public theorem declarations (35 in RealizabilityUniformAndFPS + 26 in HammingBallAndCayley),
+    all audited in Audit.lean and verified strictly over [propext, Classical.choice, Quot.sound]
+    with zero sorry, zero admit, zero native_decide, zero unsafe, and zero warnings.
+  authors:
+    - James Kurz
+  responsible_maintainers:
+    - James Kurz
+  license: MIT
+
+classification:
+  arxiv:
+    - math-ph
+    - math.PR
+    - math.CO
+  msc2020:
+    - 60G55
+    - 82B21
+    - 05C70
+    - 94B65
+
+sources:
+  - title: "Exact Unit-Step Pair Correlations in High Dimension and Fractional Clique Decompositions from Small Overlaps"
+    authors:
+      - James Kurz
+    id: "https://github.com/jameskurz-personal/pair-correlation-realizability-high-dimension"
+    type: paper
+    location: "Preprint (December 2026), Proposition 1.1(a), Corollary 2.1 (Section 7.4), Lemma 9.1 / Theorem 3 constants, Section 9.3, and Section 10.1"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Preprint by James Kurz (ORCID 0009-0005-1784-7675, independent researcher). This companion
+      library formalizes exact algebraic, integral, coordinatewise-tilting, spectral, and
+      obstruction components; Theorems 1 and 2, Proposition 1.1(b), the coupled step-transfer
+      induction remainder estimates of Lemma 9.1, and the torus-to-continuum transfer of Theorem 3
+      remain paper-only.
+  - title: "Realizability of point processes"
+    authors:
+      - Tobias Kuna
+      - Joel L. Lebowitz
+      - Eugene R. Speer
+    id: "10.1007/s10955-007-9393-y"
+    type: paper
+    location: "J. Stat. Phys. 129 (2007), 417--439"
+    relationship: background
+    note: "Uniform 1/e lower bound for unit-step pair-correlation realizability."
+  - title: "The analyticity region of the hard sphere gas. Improved bounds"
+    authors:
+      - Roberto Fernandez
+      - Aldo Procacci
+      - Benedetto Scoppola
+    id: "10.1007/s10955-007-9352-7"
+    type: paper
+    location: "J. Stat. Phys. 128 (2007), 1139--1143"
+    relationship: background
+    note: "Cluster-expansion sufficient realizability bound c_FPS(d) compared analytically in Section 9.3."
+  - title: "Minimum Degree Bounds for Fractional Clique Decompositions"
+    authors:
+      - James Kurz
+    id: "10.5281/zenodo.25776702"
+    type: paper
+    location: "Preprint (2026), Theorem 3.3, Theorem B(3), Proposition 2.2"
+    relationship: background
+    note: "Companion paper providing the Lean-formalized coupled step-transfer theorem invoked in Lemma 9.1."
+
+status:
+  scope: >-
+    Partial companion formalization of the manuscript. Proved in Lean 4.37.0 with zero sorry
+    and standard axioms only: (1) Lemma 9.1 / Theorem 3 constants mu, t_*, c_1, exact cubic
+    optimality of t_*, leading-order margin positivity, six-digit bracket 0.465770 < c_1 < 0.465771,
+    and strict KLS beat c_1 * e > 1.266; (2) Section 9.3 zero-MC analytic FPS beat for all d >= 4
+    via sine-power integral monotonicity, exact g_2(5) = 353/512, exact g_2(4) = 9 sqrt 3 / (8 pi),
+    inclusion-exclusion g_3 lower bound, and completing-the-square inequality > 2.184;
+    (3) Corollary 2.1 full coordinatewise-tilting overlap proof on F_2^m (tilting sum, binomial
+    mode lower bound, intersection coordinate factorization, pointwise/exterior/core overlap bounds,
+    strict positivity of gamma_0(rho), and strict weighted AM-GM); (4) Proposition 1.1(a) exact
+    finite spectral upper bound on abelian Cayley graphs (including n <= U for disconnected
+    forbidden graphs); and (5) Section 10.1 C_5 blow-up forbidden set parameters and limiting
+    obstruction (-1/4 at c = 1). Paper-only: Theorems 1 and 2, Proposition 1.1(b), the geometric
+    lens-volume derivation of eps_d, the O(x) remainder induction in Lemma 9.1, and the
+    torus-to-continuum/lattice transfer of Theorem 3.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: PhysicsRealizability.UniformAndFPS.phi_le_mu
+      file: RealizabilityUniformAndFPS.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.UniformAndFPS.c1_exact_bracket
+      file: RealizabilityUniformAndFPS.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.UniformAndFPS.c1_mul_exp_one_gt
+      file: RealizabilityUniformAndFPS.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.UniformAndFPS.A_d_ratio_strict_anti
+      file: RealizabilityUniformAndFPS.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.UniformAndFPS.g2_5_exact
+      file: RealizabilityUniformAndFPS.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.UniformAndFPS.fps_d_ge_5_beats_c1
+      file: RealizabilityUniformAndFPS.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.UniformAndFPS.g2_4_exact
+      file: RealizabilityUniformAndFPS.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.UniformAndFPS.fps_d_4_beats_c1
+      file: RealizabilityUniformAndFPS.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.HammingAndCayley.binomial_mode_lower_bound
+      file: HammingBallAndCayley.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.HammingAndCayley.sum_intersection_tilted_le
+      file: HammingBallAndCayley.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.HammingAndCayley.hammingOverlap_le
+      file: HammingBallAndCayley.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.HammingAndCayley.hamming_eta_ext_le
+      file: HammingBallAndCayley.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.HammingAndCayley.hamming_eta_core_le
+      file: HammingBallAndCayley.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.HammingAndCayley.gamma0_pos
+      file: HammingBallAndCayley.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.HammingAndCayley.spectral_upper_bound_prop_1_1a
+      file: HammingBallAndCayley.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.HammingAndCayley.disconnected_forbidden_spectral_le_U
+      file: HammingBallAndCayley.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.HammingAndCayley.c5_eta_core_exact
+      file: HammingBallAndCayley.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.HammingAndCayley.c5_eta_ext_exact
+      file: HammingBallAndCayley.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: PhysicsRealizability.HammingAndCayley.c5_obstruction_interval
+      file: HammingBallAndCayley.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    (1) Theorem 1, Theorem 2, Proposition 1.1(b), the geometric lens-volume derivation of
+    eps_d = 3 A_d(pi/3) / (2 A_d(pi/2)), the O(x) remainder induction in Lemma 9.1, and the
+    torus-to-continuum/lattice transfer of Theorem 3 are not formalized in this companion library.
+    (2) Corollary 2.1 is formalized up to the exact exponential overlap bounds on eta_ext and
+    eta_core, strict positivity of gamma_0(rho), and strict weighted AM-GM; applying Theorem 2
+    to conclude existence of random binary codes remains paper-only.
+    (3) Section 9.3 analytic FPS beats (fps_d_ge_5_beats_c1 and fps_d_4_beats_c1) take the
+    truncated series lower bound on Xi_d(u) as an explicit real hypothesis, reflecting that
+    all higher-order non-collision probabilities g_n(d) are nonnegative.
+
+alignment:
+  - informal_claim: "Lemma 9.1 / Theorem 3 constants mu, t_*, c_1, cubic optimality, six-digit bracket, and KLS beat"
+    declaration: PhysicsRealizability.UniformAndFPS.c1_exact_bracket
+    module: RealizabilityUniformAndFPS
+    status: proved
+    note: "With phi_le_mu, phi_lt_mu_of_ne, coupled_leading_margin_pos, c1_mul_exp_one_gt, and c1_gt_inv_exp_one."
+  - informal_claim: "Section 9.3 analytic zero-MC FPS beat for all d >= 5 via g_2(5) = 353/512 and monotonicity"
+    declaration: PhysicsRealizability.UniformAndFPS.fps_d_ge_5_beats_c1
+    module: RealizabilityUniformAndFPS
+    status: proved
+    note: "With A_d_ratio_strict_anti, g2_d_strict_mono, A_5_pi_div_3, A_5_pi_div_2, g2_5_exact, and fps_d_ge_5_ub_lt_c1."
+  - informal_claim: "Section 9.3 analytic zero-MC FPS beat at d = 4 via g_2(4) = 9 sqrt 3 / (8 pi) and completing the square"
+    declaration: PhysicsRealizability.UniformAndFPS.fps_d_4_beats_c1
+    module: RealizabilityUniformAndFPS
+    status: proved
+    note: "With A_4_pi_div_3, A_4_pi_div_2, g2_4_exact, g2_4_gt_62_100, g3_bonferroni_quad_lb, and fps_d_4_ratio_gt."
+  - informal_claim: "Corollary 2.1 (Section 7.4) coordinatewise-tilting overlap bounds on binary Hamming balls in F_2^m"
+    declaration: PhysicsRealizability.HammingAndCayley.hamming_eta_core_le
+    module: HammingBallAndCayley
+    status: adapts
+    note: "Formalizes the full tilting proof (sum_p_pow_hammingWeight, binomial_mode_lower_bound, sum_intersection_tilted_le, hammingOverlap_le, hamming_eta_ext_le, hamming_eta_core_le, gamma0_pos, alpha_rho_pow_lt_base); the final invocation of Theorem 2 remains paper-only."
+  - informal_claim: "Proposition 1.1(a) spectral upper limit on fractional K_n-decompositions of abelian Cayley graphs"
+    declaration: PhysicsRealizability.HammingAndCayley.spectral_upper_bound_prop_1_1a
+    module: HammingBallAndCayley
+    status: proved
+    note: "With fracCliqueDecomp_total_weight and disconnected_forbidden_spectral_le_U."
+  - informal_claim: "Section 10.1 C_5 blow-up forbidden set overlaps and limiting obstruction (-1/4 at c = 1)"
+    declaration: PhysicsRealizability.HammingAndCayley.c5_obstruction_interval
+    module: HammingBallAndCayley
+    status: proved
+    note: "With c5Forbidden_card, c5OverlapCount_cases, c5_eta_core_exact, c5_eta_ext_exact, c5_expectation_obstruction, and c5_obstruction_at_one."
+  - informal_claim: "Theorem 1 (high-dimensional unit-step realizability for d >= 10^6)"
+    declaration: ""
+    module: ""
+    status: not-formalized
+    note: "Paper-only."
+  - informal_claim: "Theorem 2 (abelian Cayley-graph fractional K_n-decompositions from small overlaps)"
+    declaration: ""
+    module: ""
+    status: not-formalized
+    note: "Paper-only."
+  - informal_claim: "Proposition 1.1(b) (Omega(L^2) relative-loss lower bound)"
+    declaration: ""
+    module: ""
+    status: not-formalized
+    note: "Paper-only."
