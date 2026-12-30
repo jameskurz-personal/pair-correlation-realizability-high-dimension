@@ -439,7 +439,11 @@ Write $D_z F = F(\Pi + \delta_z) - F(\Pi)$ for the add-one difference at a space
 \begin{equation}\label{eq:cov-interp}
 \Cov(F, G) \;=\; \int_0^1 \int \E\bigl[D_z F(\Pi_1)\, D_z G(\Pi_2)\bigr]\,d\mu(z)\,d\tau.
 \end{equation}
-Directly: differentiating $\E[F(\Pi_1)G(\Pi_2)]$ with respect to $\tau$ inserts one point and subtracts the unmodified value in each of the three Poisson components, combining into $\int \E[D_z F(\Pi_1) D_z G(\Pi_2)]\,d\mu(z)$; integrating from $\tau = 0$ (independent) to $\tau = 1$ (identical) gives~\eqref{eq:cov-interp}.
+Indeed, differentiating $\E[F(\Pi_1)G(\Pi_2)]$ in $\tau$ inserts one point and subtracts the unmodified value in each of the three independent Poisson components, giving
+\[
+\frac{d}{d\tau}\E\bigl[F(\Pi_1)G(\Pi_2)\bigr] \;=\; \int \E\bigl[D_z F(\Pi_1)\, D_z G(\Pi_2)\bigr]\,d\mu(z).
+\]
+Integrating from $\tau = 0$ (independent copies) to $\tau = 1$ (identical copies) gives~\eqref{eq:cov-interp}.
 
 For translation-covariant local random measures $\mathcal{A}, \mathcal{B}$,~\eqref{eq:cov-interp} implies the volume-free reduced total-variation bound
 \begin{equation}\label{eq:cov-tv}
@@ -869,6 +873,7 @@ To avoid any misunderstanding of what is proved here, we record six explicit bou
 The author set the mathematical goals and directed the research. AI systems contributed substantially to proof exploration, exposition, and deterministic verification scripts. The arguments in Sections~\ref{sec:setting}--\ref{sec:obstructions} rest on conventional mathematical proof (backed by the finite-case and exact-rational checks in \texttt{scripts/verify\_realizability.py}, with Lemma~\ref{lem:c1} building on the Lean~4.37.0-formalized step-transfer theorem of~\cite{Kurz2026Frac}). The author has not verified every line of the manuscript independently by hand, and the manuscript has not yet undergone external human probabilist peer review. Corrections and comments are welcome at \texttt{james.kurz@gmail.com}.
 
 \begin{thebibliography}{99}
+\raggedright
 
 \bibitem{CIK2016}
 E.~Caglioti, M.~Infusino, and T.~Kuna,
